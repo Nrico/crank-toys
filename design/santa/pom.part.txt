@@ -1,0 +1,14 @@
+partdown 2
+part "Pom-pom" {
+  material "PLA"
+  color "#f4f1ea"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  // Fluffy ball for the tip of the hat
+  ball = sculpt([ball([0, 0, 6.4], d: 15), raise(ball([0, 0, 6.4], d: 20), by: 0.5, rough: 3.5)], detail: 0.4)
+  low = cut(below: xy(0.1))
+  sketch socket_plan on xy(0.1) { way = rect(4.6, 4.6) }
+  socket = cut(socket_plan, from: -6.8, depth: 6.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0.1], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,57 @@
+:root{--ink:#1c1d1f;--paper:#fff;--stage:#f2b632;--red:#d8321f}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.55 "Atkinson Hyperlegible","Avenir Next","Segoe UI",system-ui,sans-serif}
+h1,h2,h3,.big{font-family:Grandstander,"Chalkboard SE","Comic Sans MS",sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}
+code{font:.9em/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.button{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:10px;border:2.5px solid var(--ink)}
+.button:hover{background:#3b3d42}
+.button.plain{background:none;color:var(--ink)}
+.button.plain:hover{background:#ffffff70}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+
+/* front page */
+#stage{background:var(--stage);border-bottom:3px solid var(--ink);transition:background .25s}
+#stage .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(0,3fr);gap:20px clamp(16px,3vw,44px);align-items:center;padding-top:28px;padding-bottom:28px}
+#say h1{font-size:clamp(44px,6vw,84px)}
+#say p{margin-top:16px;max-width:34ch}
+#toy{position:relative;touch-action:pan-y}
+#toy canvas{display:block;width:auto;max-width:100%;max-height:min(78vh,700px);margin:0 auto}
+#wheel{display:block;width:min(100%,230px);margin:0 auto;touch-action:none;cursor:grab;border-radius:50%}
+#wheel:active{cursor:grabbing}
+#hint{text-align:center;font-weight:700;margin-top:10px}
+#pick{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:3px solid var(--ink)}
+#pick button{border:0;border-left:3px solid var(--ink);background:var(--c);padding:14px 10px 12px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;text-align:left}
+#pick button:first-child{border-left:0}
+#pick img{height:96px;width:auto;justify-self:end}
+#pick button[aria-checked=true]{box-shadow:inset 0 -9px var(--ink)}
+#pick button:focus-visible{outline-offset:-8px}
+#pick .big{font-size:clamp(16px,1.6vw,22px)}
+#about{padding-top:44px;padding-bottom:56px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px clamp(28px,6vw,90px)}
+#about h2{font-size:28px;margin-bottom:8px}
+#about h2:not(:first-child){margin-top:32px}
+#about p,#about li{max-width:62ch}
+#about p+p{margin-top:.7em}
+#do{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.note{background:#ffe9e4;border:2.5px solid var(--red);border-radius:12px;padding:20px 22px}
+.note h2{color:#a81f10}
+
+/* build pages */
+.sheet{max-width:860px;margin:0 auto;padding:28px 18px 64px}
+.sheet h1{font-size:clamp(38px,7vw,62px)}
+.sheet h2{font-size:30px;margin:52px 0 12px}
+.sheet h3{font-size:23px;margin:44px 0 12px}
+.sheet p+p{margin-top:.7em}
+.sheet ul,.sheet ol{padding-left:1.4em}.sheet li{margin:.35em 0}
+.sheet img{display:block;width:100%;height:auto;border-radius:10px}
+.sheet figure{margin:0 0 14px;background:#e6e9e4;border-radius:10px}
+.sheet figure img{max-width:640px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:center;background:var(--stage);border-radius:16px;padding:28px;margin-top:18px}
+.top ul{margin-top:14px;padding-left:1.2em}.top img{border-radius:0}
+.sheet .note{margin-top:22px}.sheet .note h2{margin:0 0 6px;font-size:22px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1.5px solid #c9ccc6}
+@media(max-width:900px){#stage .wrap{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}#say{grid-column:1/-1}#toy canvas{max-height:56vh}#say h1 br{display:none}#pick{grid-template-columns:1fr 1fr}#pick button:nth-child(3){border-left:0}#pick button:nth-child(n+3){border-top:3px solid var(--ink)}#about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.top{grid-template-columns:1fr}.top img{max-width:220px;margin:0 auto}#pick img{height:70px}}
+@media print{@page{margin:12mm}body{font-size:11pt}.no-print{display:none}.sheet{padding:0}.sheet figure img{max-height:78mm;width:auto}.sheet h3,.sheet h2{break-after:avoid;margin-top:1.1em}figure,li{break-inside:avoid}.sheet figure{break-after:avoid}}

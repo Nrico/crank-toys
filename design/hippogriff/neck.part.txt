@@ -1,0 +1,61 @@
+partdown 2
+part "Head and neck half" {
+  material "PLA"
+  color "#7d8896"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  param side: count = 1 in -1..1 "Side: 1 or -1"
+  param pivot_y: length = 10 "Neck hinge, front to back"
+  param pivot_z: length = 214 "Neck hinge height"
+  param axle: length = 7 in 6.8..7.2 "Hinge axle"
+  param eye: length = 8 in 7.8..8.2 "Eye hole"
+  param peg: length = 6.5 in 6.3..6.7 "Beak peg height"
+  let quill = formula(k, is: polygon([[-2.6, 5], [2.6, 5], [3.4, 0], [0, -6.5], [-3.4, 0]], corner: 0.6))
+  let row = formula(cy, z, r, a0, n, is: slab(quill(1), 2, on: xz, round: 1.4, at: plot(k, from: 0, to: n - 1, count: n, at: [r * sin(a0 * 1 deg + k * 360 deg / n), cy - r * cos(a0 * 1 deg + k * 360 deg / n), z]), on_surface: 0))
+  // Eagle's head on a proud feathered neck
+  eagle = sculpt([
+    limb([[0, -27, 208], [0, -21, 219], [0, -9, 240], [0, -5, 254], [0, -9, 267]], d: [[17, 9, 10], [25, 28, 22], [27, 30, 26], [24, 26, 24], [25, 28, 24]]),
+    row(-15, 224, 14, 0, 14), row(-12, 231, 14, 13, 14), row(-9, 238, 14, 0, 14), row(-7, 245, 13, 13, 14), row(-5.5, 252, 12, 0, 14), row(-6.5, 259, 12, 13, 14),
+    ball([0, -12, 270], d: [28, 34, 27], blend: 1.5),
+    ball([0, -21, 267], d: [19, 18, 18], blend: 4),
+    // Brows, cheeks and a swept-back crest
+    limb([[7, -25, 276], [12, -18, 279.5], [11.5, -8, 280]], d: [[5, 5, 3.6], [6, 6, 4], [3, 4, 3]], pair: true, blend: 1.5),
+    raise(ball([14, -15, 273.6], d: [8, 12, 10], pair: true), by: -1, blend: 2),
+    limb([[0, -14, 281], [0, 0, 285], [0, 15, 289]], d: [[10, 10, 7], [9, 9, 7], [1.6, 2, 2]], blend: 2),
+    limb([[4.5, -8, 279], [3.4, 4, 280.6], [0.5, 16, 282.6]], d: [[9, 9, 7], [8, 8, 7], [1.6, 2, 2]], pair: true, blend: 1.5),
+    limb([[6, -4, 273], [8, 6, 272], [8.5, 14, 271.5]], d: [[10, 9, 8], [9, 8, 8], [1.6, 2, 2]], pair: true, blend: 1.5),
+    // why: clears the chest, the shoulders and the wing hinges through the whole bow
+    cut(group([ball([0, 10, 214], d: [68, 73.6, 73.6]), keep(slab(polygon([[10, 214], [-60, 289], [-60, 130], [10, 130]]), 120, on: yz, round: 0.1))], blend: 0.1), blend: 0.2),
+    cut(slab(polygon([[80, 100], [80, 214], [10, 213.6], [-14, 212], [-70, 192], [-70, 100]]), 120, on: yz, round: 0.1), blend: 0.2),
+    cut(slab(circle(r: 13, center: [10, 214]), 120, on: yz, round: 0.1), blend: 0.2)
+  ], blend: 3, detail: 0.45)
+  // Blade between the shoulders: the hinge, and the pad that the rod pushes
+  sketch blade_plan on yz(-5.6) {
+    hub = circle(r: 4.8, center: [pivot_y, pivot_z])
+    blade = polygon([[pivot_y - 2.6, pivot_z - 1.09], [pivot_y - 17.4, pivot_z + 5.04], [pivot_y - 25, pivot_z + 3], [pivot_y - 25, pivot_z + 10], [pivot_y - 20, pivot_z + 23.5], [pivot_y - 14, pivot_z + 32], [pivot_y - 2, pivot_z + 32], [pivot_y + 2, pivot_z + 14], [pivot_y + 4.8, pivot_z]])
+    outline = hub + blade
+  }
+  blade = extrude(blade_plan, 11.2)
+  sketch axle_plan on yz(-14.6) { rod = circle(d: axle, center: [pivot_y, pivot_z]) }
+  axle_rod = extrude(axle_plan, 29.2)
+  // Curved tongue that slides inside the chest and closes the gap as the neck bows
+  sketch tongue_plan on yz(-6.9) { tongue = polygon([[-21.46, 212.35], [-21.50, 214.45], [-21.40, 216.54], [-21.16, 218.62], [-20.78, 220.68], [-20.27, 222.72], [-19.62, 224.71], [-18.85, 226.66], [-17.94, 228.55], [-16.91, 230.37], [-15.76, 232.12], [-14.50, 233.80], [-13.13, 235.38], [-11.66, 236.87], [-10.09, 238.26], [-8.43, 239.54], [-6.69, 240.71], [-2.98, 234.78], [-4.34, 233.87], [-5.63, 232.87], [-6.85, 231.79], [-7.99, 230.63], [-9.06, 229.40], [-10.04, 228.10], [-10.93, 226.73], [-11.73, 225.31], [-12.44, 223.84], [-13.04, 222.33], [-13.54, 220.78], [-13.94, 219.20], [-14.23, 217.59], [-14.42, 215.98], [-14.50, 214.35], [-14.47, 212.72]]) }
+  tongue = extrude(tongue_plan, 13.8)
+  // Flat face for the beak, and the hole for the eyes
+  sketch face_plan on xz(26) { all = rect(80, 34, center: [0, 270]) }
+  face = cut(face_plan, from: -40, depth: 40)
+  // Split peg that the beak pushes onto, which also holds the two halves together
+  sketch peg_plan on xz(25) { peg = rect(6.4, peg, center: [0, 268]) - rect(9, 1.6, center: [0, 268]) }
+  beak_peg = extrude(peg_plan, 8.5)
+  sketch eye_plan on yz { hole = circle(d: eye, center: [-14.5, 273.8]) }
+  eye_hole = cut(eye_plan)
+  // One half, printed on its flat inside
+  sketch half_plan on yz(-100 * side) { all = rect(900, 900) }
+  half = cut(half_plan, both: true, depth: 200.1)
+  frame neck_hinge = place(origin: [0, pivot_y, pivot_z], z: [1, 0, 0], x: [0, 1, 0])
+  // The pad leans up 22.5 degrees while the neck stands proud
+  frame push = place(origin: [0, pivot_y - 7.5 * 0.38268343, pivot_z - 7.5 * 0.92387953], z: [1, 0, 0], x: [0, 0.92387953, -0.38268343])
+  frame eye_axis = place(origin: [0, -14.5, 273.8], z: [0, 0, 1], x: [0, 1, 0])
+  frame head_place = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0.05 * side, 0, 250], z: [-side, 0, 0], x: [0, 1, 0])
+}

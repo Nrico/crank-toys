@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" style="--stage:#8fb7a0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build the snowy owl</title><meta name="description" content="Step-by-step pictures for a 3D-printed, hand-cranked toy: snowy owl. Beats its wings three times."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 24 24 8' stroke='%231c1d1f' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M8 24 24 8' stroke='%23f2b632' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='8' r='6' fill='%23d8321f' stroke='%231c1d1f' stroke-width='2.500'/%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Grandstander:wght@800&display=swap"><style>:root{--ink:#1c1d1f;--paper:#fff;--stage:#f2b632;--red:#d8321f}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.55 "Atkinson Hyperlegible","Avenir Next","Segoe UI",system-ui,sans-serif}
+h1,h2,h3,.big{font-family:Grandstander,"Chalkboard SE","Comic Sans MS",sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}
+code{font:.9em/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.button{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:10px;border:2.5px solid var(--ink)}
+.button:hover{background:#3b3d42}
+.button.plain{background:none;color:var(--ink)}
+.button.plain:hover{background:#ffffff70}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+
+/* front page */
+#stage{background:var(--stage);border-bottom:3px solid var(--ink);transition:background .25s}
+#stage .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(0,3fr);gap:20px clamp(16px,3vw,44px);align-items:center;padding-top:28px;padding-bottom:28px}
+#say h1{font-size:clamp(44px,6vw,84px)}
+#say p{margin-top:16px;max-width:34ch}
+#toy{position:relative;touch-action:pan-y}
+#toy canvas{display:block;width:auto;max-width:100%;max-height:min(78vh,700px);margin:0 auto}
+#wheel{display:block;width:min(100%,230px);margin:0 auto;touch-action:none;cursor:grab;border-radius:50%}
+#wheel:active{cursor:grabbing}
+#hint{text-align:center;font-weight:700;margin-top:10px}
+#pick{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:3px solid var(--ink)}
+#pick button{border:0;border-left:3px solid var(--ink);background:var(--c);padding:14px 10px 12px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;text-align:left}
+#pick button:first-child{border-left:0}
+#pick img{height:96px;width:auto;justify-self:end}
+#pick button[aria-checked=true]{box-shadow:inset 0 -9px var(--ink)}
+#pick button:focus-visible{outline-offset:-8px}
+#pick .big{font-size:clamp(16px,1.6vw,22px)}
+#about{padding-top:44px;padding-bottom:56px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px clamp(28px,6vw,90px)}
+#about h2{font-size:28px;margin-bottom:8px}
+#about h2:not(:first-child){margin-top:32px}
+#about p,#about li{max-width:62ch}
+#about p+p{margin-top:.7em}
+#do{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.note{background:#ffe9e4;border:2.5px solid var(--red);border-radius:12px;padding:20px 22px}
+.note h2{color:#a81f10}
+
+/* build pages */
+.sheet{max-width:860px;margin:0 auto;padding:28px 18px 64px}
+.sheet h1{font-size:clamp(38px,7vw,62px)}
+.sheet h2{font-size:30px;margin:52px 0 12px}
+.sheet h3{font-size:23px;margin:44px 0 12px}
+.sheet p+p{margin-top:.7em}
+.sheet ul,.sheet ol{padding-left:1.4em}.sheet li{margin:.35em 0}
+.sheet img{display:block;width:100%;height:auto;border-radius:10px}
+.sheet figure{margin:0 0 14px;background:#e6e9e4;border-radius:10px}
+.sheet figure img{max-width:640px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:center;background:var(--stage);border-radius:16px;padding:28px;margin-top:18px}
+.top ul{margin-top:14px;padding-left:1.2em}.top img{border-radius:0}
+.sheet .note{margin-top:22px}.sheet .note h2{margin:0 0 6px;font-size:22px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1.5px solid #c9ccc6}
+@media(max-width:900px){#stage .wrap{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}#say{grid-column:1/-1}#toy canvas{max-height:56vh}#say h1 br{display:none}#pick{grid-template-columns:1fr 1fr}#pick button:nth-child(3){border-left:0}#pick button:nth-child(n+3){border-top:3px solid var(--ink)}#about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.top{grid-template-columns:1fr}.top img{max-width:220px;margin:0 auto}#pick img{height:70px}}
+@media print{@page{margin:12mm}body{font-size:11pt}.no-print{display:none}.sheet{padding:0}.sheet figure img{max-height:78mm;width:auto}.sheet h3,.sheet h2{break-after:avoid;margin-top:1.1em}figure,li{break-inside:avoid}.sheet figure{break-after:avoid}}
+</style></head><body><main class="sheet">
+<p class="no-print"><a href="./#owl">All four toys</a></p>
+<div class="top"><div><h1>Build the snowy owl</h1><ul><li>Beats its wings three times on every turn of the crank</li><li>About 29 cm tall with the wings up, from about 324&nbsp;g of filament</li><li>Snaps together, with no screws or glue</li></ul></div><img src="img/owl.webp" width="460" height="620" alt="Drawing of the finished toy on its hand grip, with the crank on the right."></div>
+<div class="note"><h2>It hasn’t been printed yet</h2><p>It works in a computer simulation, but snaps and gaps often need small changes on a real printer. Print the small test pieces first. It’s a display piece for adults. It has small parts and hasn’t been checked for child safety, so keep it away from young children.</p></div>
+<h2>Parts</h2><figure><img src="img/owl-parts.webp" width="640" height="1002" loading="lazy" alt="The printed parts with their names. They are not drawn to the same scale."></figure><p>The parts aren’t drawn to the same scale. The knob prints inside the crank, already joined.</p>
+<h2>Print a test first</h2><ol><li>Print <code>test-1-crank-and-knob.3mf</code>, <code>test-2-shaft.3mf</code> and <code>test-3-cap.3mf</code>.</li><li>Let them cool, then twist the knob until it spins freely.</li><li>Click the end cap onto the bar. It should go on by hand and stay put.</li></ol>
+<h2>Print the rest</h2><p><a class="button no-print" href="print/owl.zip">Download all the files</a></p><br><p>Each file holds one color and carries its own settings, for a 256 mm bed such as the Bambu Lab A1’s.</p>
+<table><tr><th>File</th><th>What’s in it</th></tr><tr><td><a href="print/owl/owl-white-body-wings.3mf">owl-white-body-wings.3mf</a></td><td>Owl and wings</td></tr><tr><td><a href="print/owl/owl-slate-frame-shaft.3mf">owl-slate-frame-shaft.3mf</a></td><td>Frame and shaft bar</td></tr><tr><td><a href="print/owl/owl-brown-log.3mf">owl-brown-log.3mf</a></td><td>Log</td></tr><tr><td><a href="print/owl/owl-golden-cams-crank.3mf">owl-golden-cams-crank.3mf</a></td><td>Wing cams, crank with knob and end cap</td></tr><tr><td><a href="print/owl/owl-yellow-eyes.3mf">owl-yellow-eyes.3mf</a></td><td>Eyes</td></tr><tr><td><a href="print/owl/owl-gray-brown-feathers.3mf">owl-gray-brown-feathers.3mf</a></td><td>Dark feathers</td></tr><tr><td><a href="print/owl/owl-light-gray-rods.3mf">owl-light-gray-rods.3mf</a></td><td>The two rods. They hardly show, so any color works.</td></tr><tr><td><a href="print/owl/owl-dark-beak-pupils.3mf">owl-dark-beak-pupils.3mf</a></td><td>Beak and pupils. Any dark scrap works.</td></tr></table>
+<h3>Settings</h3><ul><li>Use PLA or PETG, 0.2 mm layers and no supports.</li><li>Leave every part the way it lies, at full size.</li><li>The walls and infill below matter most for the shaft bar and the pins, which carry the load. Check them in your slicer, since some drop them when a file is opened.</li></ul><ul><li><strong>3 walls, 12% infill:</strong> Log, owl</li><li><strong>4 walls, 20% infill:</strong> Wing cam, frame, wing</li><li><strong>3 walls, 20% infill:</strong> Dark feathers</li><li><strong>3 walls, 30% infill:</strong> End cap, eyes</li><li><strong>4 walls, 30% infill:</strong> Crank and knob</li><li><strong>4 walls, 40% infill:</strong> Wing rod</li><li><strong>3 walls, 60% infill:</strong> Beak, pupil</li><li><strong>4 walls, 60% infill:</strong> Shaft bar</li></ul>
+<h2>Put it together</h2><p>You need a craft knife or flush cutters to clean up the prints. A plain candle helps too, since its wax lets the cams and rods slide.</p><p>The parts you’re adding are in full color and the parts already in place are pale. Left and right are as you see them when you face the toy.</p>
+<h3 id="step-1">Step 1. Clean up the prints</h3><figure><img src="img/owl-1a.webp" width="640" height="440" loading="lazy" alt="The crank with its knob. The knob turns inside the crank."></figure><figure><img src="img/owl-1b.webp" width="640" height="560" loading="lazy" alt="A rod above its slot in the top of the box."></figure><ol><li>Trim off any strings, above all in the square holes and slots.</li><li>Twist the knob on the crank until it spins freely.</li><li>Slide each rod through its slot in the top of the box, then through the log. It should drop by its own weight.</li><li>Take the rods out again.</li></ol>
+<h3 id="step-2">Step 2. Slide the two cams onto the bar</h3><figure><img src="img/owl-2a.webp" width="640" height="390" loading="lazy" alt="A cam on each side of the shaft bar, with their round ends facing out."></figure><figure><img src="img/owl-2b.webp" width="640" height="426" loading="lazy" alt="The shaft bar and a cam seen from the end. The bar has one flattened corner, and so does the hole in the cam."></figure><ol><li>The two cams are the same. Put one on each end, with the round end facing out.</li><li>Match the flattened corner of the bar to the flattened corner in each hole. This makes both wings beat together.</li><li>Pinch the split end of the bar shut as each cam goes over the hooks.</li></ol>
+<h3 id="step-3">Step 3. Click on the crank and end cap</h3><figure><img src="img/owl-3.webp" width="640" height="325" loading="lazy" alt="The crank lines up with one end of the shaft bar and the end cap with the other."></figure><ol><li>Face the hollow side of each one out.</li><li>Push until the two small hooks on the bar spring open inside the hollow.</li><li>To crank with your left hand, swap the crank and the cap now.</li></ol>
+<h3 id="step-4">Step 4. Snap the shaft into the box</h3><figure><img src="img/owl-4.webp" width="640" height="693" loading="lazy" alt="The finished shaft in front of the open box, with the crank on the right."></figure><ol><li>Face the open front of the box. The flat side of the grip is the back.</li><li>Line up the round ends of the cams with the openings in the two side walls.</li><li>Press evenly with both thumbs until both sides click in.</li></ol>
+<h3 id="step-5">Step 5. Test the crank</h3><figure><img src="img/owl-5.webp" width="640" height="640" loading="lazy" alt="The shaft snapped into the box, with an arrow showing the crank turning."></figure><ol><li>Turn the crank. It should go round freely, with no rubbing.</li><li>If it feels stiff, rub candle wax on the rims of the cams and on their round ends.</li><li>Get this right before you go on. The owl is hard to take off again.</li></ol>
+<h3 id="step-6">Step 6. Set the log on the box</h3><figure><img src="img/owl-6.webp" width="640" height="746" loading="lazy" alt="The log above the box. The branch stub faces the front."></figure><ol><li>Turn the branch stub to the front.</li><li>Lower the log over the two tall hooks and the two rails until it lies flat.</li><li>It stays loose until the owl clicks on.</li></ol>
+<h3 id="step-7">Step 7. Drop in the two rods</h3><figure><img src="img/owl-7.webp" width="640" height="746" loading="lazy" alt="The two rods above their slots in the log, with the wide round ends down."></figure><ol><li>Put one rod in each slot, with the wide round foot down.</li><li>Turn the crank. Both rods should rise and fall together, and drop by themselves.</li></ol>
+<h3 id="step-8">Step 8. Pin the eyes to the face</h3><figure><img src="img/owl-8.webp" width="640" height="525" loading="lazy" alt="The yellow eyes in front of the face, with the two dark pupils in front of them."></figure><ol><li>Lay the yellow eyes in the hollow in the face, with the rounded side out.</li><li>Pinch the split end of a pupil, and push it through one eye until its rim sits flat.</li><li>Do the same with the other pupil.</li></ol>
+<h3 id="step-9">Step 9. Push in the beak</h3><figure><img src="img/owl-9.webp" width="640" height="562" loading="lazy" alt="The beak in front of the square hole between the eyes, with its hook pointing down."></figure><ol><li>Point the hook down.</li><li>Push the forked end into the square hole between the eyes until it stops.</li></ol>
+<h3 id="step-10">Step 10. Click the owl onto the log</h3><figure><img src="img/owl-10.webp" width="640" height="800" loading="lazy" alt="The finished owl above the log, with the rods and hooks pointing up into it."></figure><ol><li>Turn the face to the front. Keep the box upright so the rods stay in.</li><li>Lower the owl over the rods and the two hooks.</li><li>Press straight down on its back until both hooks click. This holds the log and the owl.</li></ol>
+<h3 id="step-11">Step 11. Join the dark feathers to the wings</h3><figure><img src="img/owl-11.webp" width="640" height="754" loading="lazy" alt="The back of a white wing, which has two round holes, and the front of the dark feathers, which has two round pegs."></figure><ol><li>Match each white wing to the dark feathers with the same curve.</li><li>Push the two pegs into the two holes until both parts lie flat together.</li><li>The fit is loose, so hold each pair together until it’s on the owl.</li></ol>
+<h3 id="step-12">Step 12. Snap on the wings</h3><figure><img src="img/owl-12a.webp" width="640" height="560" loading="lazy" alt="A wing on each side of the owl, about to slide into the slots in its sides."></figure><figure><img src="img/owl-12b.webp" width="640" height="520" loading="lazy" alt="The wings and rods with the owl left out, so you can see that each wing’s flat lever sits on top of its rod."></figure><ol><li>Turn the crank until both rods are at their lowest.</li><li>Hold a wing and its dark feathers together, with the white side to the front and the long feathers to the outside.</li><li>Slide the pair into the slot in the owl’s side. Keep the flat lever above the rod.</li><li>Push toward the middle until both sets of jaws click onto the axle inside.</li><li>Do the same on the other side.</li></ol>
+<h3 id="step-13">Step 13. Turn the crank and watch it fly</h3><figure><img src="img/owl-13.webp" width="640" height="400" loading="lazy" alt="The finished owl twice: with its wings up, and with its wings down."></figure><ol><li>Hold the grip in one hand and keep the owl upright. Turn the crank with the other hand.</li><li>Both wings should beat together, three times on every turn.</li></ol>
+<h2>If something isn’t right</h2><ul><li><strong>The crank is stiff.</strong> Rub candle wax on the rims of the cams and on their round ends.</li><li><strong>A wing sticks.</strong> Rub candle wax on its rod. The rod has to fall by its own weight.</li><li><strong>A wing doesn’t move.</strong> Check that its lever sits on top of the rod, not beside or below it.</li><li><strong>The wings don’t beat together.</strong> One cam is on the wrong way round. Match its flattened corner to the bar.</li><li><strong>A wing comes off.</strong> Push it toward the middle until both sets of jaws click, on the white wing and on the dark feathers.</li></ul>
+<h2>Using it</h2><ul><li>Hold it upright. The moving parts fall back by gravity, so it won’t work lying down.</li><li>Keep fingers out of the open box while you crank.</li><li>It can stand on a shelf, but it tips over if it’s leaned back about 12 degrees.</li></ul>
+<h2 id="change">Changing a part</h2><p>The <a href="https://github.com/Nrico/crank-toys/tree/main/design/owl">design files</a> describe each part in plain text, with its sizes and gaps at the top. If you print one, please <a href="https://github.com/Nrico/crank-toys/issues">tell me how it went</a>. That’s how the fits will get better.</p>
+</main></body></html>

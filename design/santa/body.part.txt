@@ -1,0 +1,74 @@
+partdown 2
+part "Coat" {
+  material "PLA"
+  color "#c62828"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  param pivot_y: length = 11.5 "Neck pin, front to back"
+  param pivot_z: length = 227 "Neck pin height"
+  param axle: length = 6 in 5.8..6.2 "Arm axles"
+  let rub = [-15.5, 200.8]
+  let wave = [15.5, 200.8]
+
+  // Big round belly and shoulders
+  belly = sculpt([
+    ball([0, 2, 184], d: [84, 84, 46]),
+    ball([-19, 2, 197], d: [30, 27, 17]),
+    ball([19, 2, 197], d: [30, 27, 17]),
+    // Collar that hides the neck
+    ball([0, 6.5, 207], d: [32, 30, 18], blend: 5),
+    // Button and folds of the coat
+    raise(limb([[0, -48, 176], [0, -42, 192], [0, -28, 204]], d: [[0.6, 14, 6]]), by: -0.6, blend: 0.6)
+  ], blend: 8, detail: 0.7)
+  sketch low_cut on xy(177) { all = rect(200, 200) }
+  belly_foot = cut(low_cut, depth: 60)
+  // Skirt: a cone for the fur hem, and a groove for the belt
+  sketch skirt_a on xy(155) { c = circle(r: 32, center: [0, 2]) }
+  sketch skirt_b on xy(165.7) { c = circle(r: 38, center: [0, 2]) }
+  skirt = loft([skirt_a, skirt_b])
+  sketch lip_plan on xy(165.7) { c = circle(r: 38, center: [0, 2]) }
+  lip = extrude(lip_plan, 1.3)
+  sketch waist_plan on xy(166) { c = circle(r: 37, center: [0, 2]) }
+  waist = extrude(waist_plan, 12)
+
+  // Neck blade that the head rocks on
+  sketch neck_side on yz(-5) { blade = slot(from: [pivot_y, 190], to: [pivot_y, pivot_z], width: 11) }
+  neck = extrude(neck_side, 10)
+  sketch neck_hole on yz { bore = circle(d: 5.4, center: [pivot_y, pivot_z]) }
+  neck_bore = cut(neck_hole)
+
+  // Shafts for the three rods
+  sketch rod_plan on xy(240) { ways = repeat(rect(6.8, 11.8), at: [[-25.5, 0], [0, 0], [25.5, 0]]) }
+  rod_ways = cut(rod_plan)
+
+  // Clefts in the shoulders, where the arms swing on their axles
+  sketch cleft_plan on xz(4.6) {
+    left_way = polygon([[-8.5, 240], [-8.5, 193], [-15, 189], [-80, 189], [-80, 240]])
+    right_way = polygon([[8.5, 240], [8.5, 193], [15, 189], [80, 189], [80, 240]])
+  }
+  clefts = cut(cleft_plan, depth: 9.2)
+  sketch axle_plan on xz(-7) { axles = circle(d: axle, center: rub) + circle(d: axle, center: wave) }
+  axles = extrude(axle_plan, 14)
+
+  // Hole that the buckle's peg presses into
+  sketch buckle_plan on xz(60) { peg = rect(5.6, 5.6, center: [0, 171.8]) }
+  buckle_hole = cut(buckle_plan, depth: 32)
+
+  // Pockets for the frame's rails and hooks
+  sketch rail_plan on xy(160.6) {
+    rail = rect(3.6, 36, center: [6.5, 11])
+    rails = rail + mirror(rail, across: y)
+  }
+  rail_ways = cut(rail_plan, depth: 8)
+  sketch hook_side on xz(-17.7) {
+    room = polygon([[9.6, 154], [16.6, 154], [16.6, 155], [14.6, 157], [14.6, 167.4], [16, 168.8], [16, 172.6], [10.3, 172.6], [10.3, 156]])
+    rooms = room + mirror(room, across: y)
+  }
+  hook_ways = cut(hook_side, depth: 10.6)
+
+  frame world_place = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame neck_pin = place(origin: [0, pivot_y, pivot_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame rub_axle = place(origin: [rub[0], 0, rub[1]], z: [0, -1, 0], x: [1, 0, 0])
+  frame wave_axle = place(origin: [wave[0], 0, wave[1]], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 155], z: [0, 0, -1], x: [1, 0, 0])
+}

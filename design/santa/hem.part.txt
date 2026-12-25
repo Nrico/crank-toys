@@ -1,0 +1,20 @@
+partdown 2
+part "Fur hem" {
+  material "PLA"
+  color "#f4f1ea"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  // Fluffy ring, trapped between the boots and the coat
+  fur = sculpt([
+    limb(plot(a, from: 0, to: 360, count: 25, at: [36.3 * cos(a * 1 deg), 2 + 36.3 * sin(a * 1 deg), 160.3]), d: [[8.6, 8.6, 11.5]]),
+    raise(ball([0, 2, 160], d: [100, 100, 40]), by: 0.5, rough: 4)
+  ], blend: 1, detail: 0.6)
+  sketch low on xy(155.3) { all = rect(200, 200) }
+  flat_low = cut(low, depth: 20)
+  // Inside follows the coat's cone
+  sketch cone_low on xy(154) { c = circle(r: 32.4, center: [0, 2]) }
+  sketch cone_high on xy(170) { c = circle(r: 41.4, center: [0, 2]) }
+  inside = cut(loft: [cone_low, cone_high])
+  frame world_place = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 155.3], z: [0, 0, -1], x: [1, 0, 0])
+}

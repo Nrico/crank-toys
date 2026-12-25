@@ -1,0 +1,22 @@
+partdown 2
+part "Beak" {
+  material "PLA"
+  color "#33373d"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param grip: length = 6.35 in 6.2..6.6 "Socket height"
+  // Hooked beak with nostrils and a mouth line
+  beak = sculpt([
+    limb([[0, -24, 269], [0, -33, 270], [0, -40.5, 265], [0, -42.5, 257.5]], d: [[15, 12, 15], [12.5, 12, 13.5], [8, 9, 10], [2.2, 3, 3]]),
+    limb([[0, -24, 262.4], [0, -32, 261.6], [0, -36.5, 261.4]], d: [[12.5, 9, 7], [9, 8, 5.5], [4, 4, 3]], blend: 0.6),
+    raise(limb([[0, -46, 262.6], [8, -34, 264], [9, -25, 265.6]], d: 1.3, pair: true), by: -0.8, blend: 0.6),
+    raise(ball([6.2, -30.5, 272], d: [4, 3.6, 2.2], pair: true), by: -1, blend: 0.6)
+  ], blend: 2, detail: 0.3)
+  sketch back_plan on xz(26.1) { all = rect(100, 100, center: [0, 265]) }
+  back = cut(back_plan, depth: 40)
+  frame head_place = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Square socket that pushes onto the head's split peg
+  sketch socket_plan on xz(26) { way = rect(6.6, grip, center: [0, 268]) }
+  socket = cut(socket_plan, from: -8, depth: 8)
+  frame print_bed = place(origin: [0, -26.1, 265], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,56 @@
+partdown 2
+part "Grassy hill" {
+  material "PLA"
+  color "#5f7d3a"
+  made by print(walls: 3, infill: 12)
+  or made by print(process: "SLS"), material "PA12"
+  param stem: length = 5 in 4.8..5.2 "Pumpkin stems"
+  // Hummock between the legs, which hides the rods
+  hill = sculpt([
+    slab(rect(82, 94, center: [0, 14], corner: 26), 5, on: xy, round: 2, at: [0, 0, 152.5]),
+    limb([[0, 18, 152], [0, 18, 190]], d: [[72, 62, 24], [54, 46, 24]], blend: 6),
+    limb([[20, 1, 152], [21, 1.5, 190]], d: [[20, 20, 10], [17, 16, 10]], pair: true, blend: 3),
+    raise(ball([0, 14, 160], d: [120, 140, 60]), by: 0.7, rough: 5),
+    // Clear of the talons and the hooves
+    cut(slab(rect(18, 22, corner: 6), 12, on: xy, round: 0.5, at: [21, -17, 161.05]), blend: 0.4), cut(slab(rect(18, 22, corner: 6), 12, on: xy, round: 0.5, at: [-21, -17, 161.05]), blend: 0.4),
+    cut(slab(rect(16, 21, corner: 6), 12, on: xy, round: 0.5, at: [16.5, 52, 161.05]), blend: 0.4), cut(slab(rect(16, 21, corner: 6), 12, on: xy, round: 0.5, at: [-16.5, 52, 161.05]), blend: 0.4)
+  ], blend: 3, detail: 0.7)
+  sketch top_plan on xy(184) { all = rect(300, 300) }
+  top = cut(top_plan, from: -30, depth: 30)
+  // Flat front behind the legs
+  sketch front_plan on xz(7.1) { all = rect(120, 40, center: [0, 186]) }
+  front = cut(front_plan, from: -40, depth: 40)
+  sketch rear_plan on xz(-42) { all = rect(120, 34, center: [0, 189]) }
+  rear = cut(rear_plan, depth: 40)
+  sketch floor_plan on xy(150) { all = rect(300, 300) }
+  floor = cut(floor_plan, depth: 30)
+  // Block that lines the body up
+  sketch block_plan on xy(180) { block = rect(20, 14, center: [0, 18], corner: 1) }
+  block = extrude(block_plan, 9)
+  // Ways for the rods, the hooks and the rails
+  sketch rod_plan on xy(260) {
+    ways = repeat(rect(7.2, 12.2), at: [[-22, 0], [0, 0], [22, 0]])
+    hook_way = rect(8.4, 10.8, center: [6, 35.3])
+    hook_ways = hook_way + mirror(hook_way, across: y)
+  }
+  rod_ways = cut(rod_plan)
+  // Room for the rounded roots of the hooks
+  sketch root_plan on xy(151.6) {
+    root = rect(11, 13.4, center: [6.4, 35])
+    roots = root + mirror(root, across: y)
+  }
+  root_ways = cut(root_plan, depth: 8)
+  sketch rail_plan on xy(157.6) {
+    rail = rect(3.5, 32.6, center: [16.5, 24])
+    rails = rail + mirror(rail, across: y)
+  }
+  rail_ways = cut(rail_plan, depth: 8)
+  // Split pegs that hold the pumpkins and stand up as their stems
+  sketch stem_plan on xy(153) { stems = repeat(circle(d: stem) - rect(1.4, 9), at: [[-35, -9], [0, -27], [35, -9]]) }
+  stems = extrude(stem_plan, 15)
+  frame world_place = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame stem_left = place(origin: [-35, -9, 155.6], z: [0, 0, 1], x: [1, 0, 0])
+  frame stem_mid = place(origin: [0, -27, 155.6], z: [0, 0, 1], x: [1, 0, 0])
+  frame stem_right = place(origin: [35, -9, 155.6], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 150], z: [0, 0, -1], x: [1, 0, 0])
+}

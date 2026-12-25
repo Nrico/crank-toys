@@ -1,0 +1,17 @@
+partdown 2
+part "Eyes" {
+  material "PLA"
+  color "#f2b90f"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Two domes joined by a bridge that hides behind the beak
+  sketch bridge_plan on xz(16.4) { bridge = rect(11.6, 9, center: [0, 252]) }
+  bridge = extrude(bridge_plan, 2.4)
+  sketch dome_plan on xz(16.4) { domes = repeat(circle(d: 16), at: [[-11.2, 253], [11.2, 253]]) }
+  domes = extrude(dome_plan, 4.6)
+  soft = fillet(edges(domes.end, domes.sides), 2.6)
+  sketch hole_plan on xz(30) { holes = repeat(circle(d: 5.4), at: [[-11.2, 253], [11.2, 253]]) + rect(6.5, 6.2, center: [0, 252]) }
+  holes = cut(hole_plan)
+  frame world_place = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -16.4, 253], z: [0, 1, 0], x: [1, 0, 0])
+}

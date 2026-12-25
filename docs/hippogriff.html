@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" style="--stage:#e98d5b"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build the bowing hippogriff</title><meta name="description" content="Step-by-step pictures for a 3D-printed, hand-cranked toy: bowing hippogriff. Bows once and beats its wings three times."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 24 24 8' stroke='%231c1d1f' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M8 24 24 8' stroke='%23f2b632' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='8' r='6' fill='%23d8321f' stroke='%231c1d1f' stroke-width='2.500'/%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Grandstander:wght@800&display=swap"><style>:root{--ink:#1c1d1f;--paper:#fff;--stage:#f2b632;--red:#d8321f}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.55 "Atkinson Hyperlegible","Avenir Next","Segoe UI",system-ui,sans-serif}
+h1,h2,h3,.big{font-family:Grandstander,"Chalkboard SE","Comic Sans MS",sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}
+code{font:.9em/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.button{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:10px;border:2.5px solid var(--ink)}
+.button:hover{background:#3b3d42}
+.button.plain{background:none;color:var(--ink)}
+.button.plain:hover{background:#ffffff70}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+
+/* front page */
+#stage{background:var(--stage);border-bottom:3px solid var(--ink);transition:background .25s}
+#stage .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(0,3fr);gap:20px clamp(16px,3vw,44px);align-items:center;padding-top:28px;padding-bottom:28px}
+#say h1{font-size:clamp(44px,6vw,84px)}
+#say p{margin-top:16px;max-width:34ch}
+#toy{position:relative;touch-action:pan-y}
+#toy canvas{display:block;width:auto;max-width:100%;max-height:min(78vh,700px);margin:0 auto}
+#wheel{display:block;width:min(100%,230px);margin:0 auto;touch-action:none;cursor:grab;border-radius:50%}
+#wheel:active{cursor:grabbing}
+#hint{text-align:center;font-weight:700;margin-top:10px}
+#pick{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:3px solid var(--ink)}
+#pick button{border:0;border-left:3px solid var(--ink);background:var(--c);padding:14px 10px 12px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;text-align:left}
+#pick button:first-child{border-left:0}
+#pick img{height:96px;width:auto;justify-self:end}
+#pick button[aria-checked=true]{box-shadow:inset 0 -9px var(--ink)}
+#pick button:focus-visible{outline-offset:-8px}
+#pick .big{font-size:clamp(16px,1.6vw,22px)}
+#about{padding-top:44px;padding-bottom:56px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px clamp(28px,6vw,90px)}
+#about h2{font-size:28px;margin-bottom:8px}
+#about h2:not(:first-child){margin-top:32px}
+#about p,#about li{max-width:62ch}
+#about p+p{margin-top:.7em}
+#do{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.note{background:#ffe9e4;border:2.5px solid var(--red);border-radius:12px;padding:20px 22px}
+.note h2{color:#a81f10}
+
+/* build pages */
+.sheet{max-width:860px;margin:0 auto;padding:28px 18px 64px}
+.sheet h1{font-size:clamp(38px,7vw,62px)}
+.sheet h2{font-size:30px;margin:52px 0 12px}
+.sheet h3{font-size:23px;margin:44px 0 12px}
+.sheet p+p{margin-top:.7em}
+.sheet ul,.sheet ol{padding-left:1.4em}.sheet li{margin:.35em 0}
+.sheet img{display:block;width:100%;height:auto;border-radius:10px}
+.sheet figure{margin:0 0 14px;background:#e6e9e4;border-radius:10px}
+.sheet figure img{max-width:640px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:center;background:var(--stage);border-radius:16px;padding:28px;margin-top:18px}
+.top ul{margin-top:14px;padding-left:1.2em}.top img{border-radius:0}
+.sheet .note{margin-top:22px}.sheet .note h2{margin:0 0 6px;font-size:22px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1.5px solid #c9ccc6}
+@media(max-width:900px){#stage .wrap{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}#say{grid-column:1/-1}#toy canvas{max-height:56vh}#say h1 br{display:none}#pick{grid-template-columns:1fr 1fr}#pick button:nth-child(3){border-left:0}#pick button:nth-child(n+3){border-top:3px solid var(--ink)}#about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.top{grid-template-columns:1fr}.top img{max-width:220px;margin:0 auto}#pick img{height:70px}}
+@media print{@page{margin:12mm}body{font-size:11pt}.no-print{display:none}.sheet{padding:0}.sheet figure img{max-height:78mm;width:auto}.sheet h3,.sheet h2{break-after:avoid;margin-top:1.1em}figure,li{break-inside:avoid}.sheet figure{break-after:avoid}}
+</style></head><body><main class="sheet">
+<p class="no-print"><a href="./#hippogriff">All four toys</a></p>
+<div class="top"><div><h1>Build the bowing hippogriff</h1><ul><li>Bows once and beats its wings three times on every turn of the crank</li><li>About 31 cm tall, from about 365&nbsp;g of filament</li><li>Snaps together, with no screws or glue</li></ul></div><img src="img/hippogriff.webp" width="460" height="620" alt="Drawing of the finished toy on its hand grip, with the crank on the right."></div>
+<div class="note"><h2>It hasn’t been printed yet</h2><p>It works in a computer simulation, but snaps and gaps often need small changes on a real printer. Print the small test pieces first. It’s a display piece for adults. It has small parts and hasn’t been checked for child safety, so keep it away from young children.</p></div>
+<h2>Parts</h2><figure><img src="img/hippogriff-parts.webp" width="640" height="592" loading="lazy" alt="The printed parts with their names."></figure><p>The parts aren’t drawn to the same scale. The knob prints inside the crank, already joined.</p>
+<h2>Print a test first</h2><ol><li>Print <code>test-1-crank-and-knob.3mf</code>, <code>test-2-shaft.3mf</code> and <code>test-3-cap.3mf</code>.</li><li>Let them cool, then twist the knob until it spins freely.</li><li>Click the end cap onto the bar. It should go on by hand and stay put.</li></ol>
+<h2>Print the rest</h2><p><a class="button no-print" href="print/hippogriff.zip">Download all the files</a></p><br><p>Each file holds one color and carries its own settings, for a 256 mm bed such as the Bambu Lab A1’s.</p>
+<table><tr><th>File</th><th>What’s in it</th></tr><tr><td><a href="print/hippogriff/hippogriff-stone-frame.3mf">hippogriff-stone-frame.3mf</a></td><td>Frame</td></tr><tr><td><a href="print/hippogriff/hippogriff-stone-shaft.3mf">hippogriff-stone-shaft.3mf</a></td><td>Shaft bar</td></tr><tr><td><a href="print/hippogriff/hippogriff-storm-gray.3mf">hippogriff-storm-gray.3mf</a></td><td>Body, both head halves and the three rods</td></tr><tr><td><a href="print/hippogriff/hippogriff-slate-wings.3mf">hippogriff-slate-wings.3mf</a></td><td>Wings and feathered back</td></tr><tr><td><a href="print/hippogriff/hippogriff-green.3mf">hippogriff-green.3mf</a></td><td>Hill</td></tr><tr><td><a href="print/hippogriff/hippogriff-amber.3mf">hippogriff-amber.3mf</a></td><td>Wing cams, crank with knob, end cap and eye rod</td></tr><tr><td><a href="print/hippogriff/hippogriff-orange.3mf">hippogriff-orange.3mf</a></td><td>Bow cam and pumpkins</td></tr><tr><td><a href="print/hippogriff/hippogriff-dark-beak.3mf">hippogriff-dark-beak.3mf</a></td><td>Beak. Any dark scrap works.</td></tr></table>
+<h3>Settings</h3><ul><li>Use PLA or PETG, 0.2 mm layers and no supports.</li><li>Leave every part the way it lies, at full size.</li><li>The walls and infill below matter most for the shaft bar and the pins, which carry the load. Check them in your slicer, since some drop them when a file is opened.</li></ul><ul><li><strong>3 walls, 12% infill:</strong> Hill</li><li><strong>3 walls, 15% infill:</strong> Body, feathered back, head half, pumpkin</li><li><strong>4 walls, 20% infill:</strong> Bow cam, wing cam, frame, wing</li><li><strong>4 walls, 30% infill:</strong> Beak, crank and knob</li><li><strong>3 walls, 30% infill:</strong> End cap</li><li><strong>4 walls, 40% infill:</strong> Neck rod, wing rod</li><li><strong>4 walls, 60% infill:</strong> Eyes, shaft bar</li></ul>
+<h2>Put it together</h2><p>You need a craft knife or flush cutters to clean up the prints. A plain candle helps too, since its wax lets the cams and rods slide.</p><p>The parts you’re adding are in full color and the parts already in place are pale. Left and right are as you see them when you face the toy.</p>
+<h3 id="step-1">Step 1. Clean up the prints</h3><figure><img src="img/hippogriff-1.webp" width="640" height="689" loading="lazy" alt="Clean up the prints: neck rod, wing rod going onto the frame."></figure><ol><li>Trim off any strings, above all in the square holes and slots.</li><li>Twist the knob on the crank until it spins freely.</li><li>Slide each rod through its slot in the top of the box. It should drop by its own weight.</li></ol>
+<h3 id="step-2">Step 2. Slide the orange cam to the middle</h3><figure><img src="img/hippogriff-2.webp" width="640" height="230" loading="lazy" alt="Slide the orange cam to the middle: bow cam going onto the shaft bar."></figure><ol><li>This is the bow cam, with one long dip.</li><li>Match the flattened corner of the bar to the flattened corner in the hole. Pinch the split end of the bar shut as the cam goes over the hooks.</li></ol>
+<h3 id="step-3">Step 3. Add a wing cam on each side</h3><figure><img src="img/hippogriff-3.webp" width="640" height="244" loading="lazy" alt="Add a wing cam on each side: wing cam going onto the bow cam."></figure><ol><li>The two amber cams are the same, with three bumps each.</li><li>Put one on each end, with the round end facing out.</li><li>Match the flattened corner again, so both wings beat together.</li></ol>
+<h3 id="step-4">Step 4. Click on the crank and end cap</h3><figure><img src="img/hippogriff-4.webp" width="640" height="227" loading="lazy" alt="Click on the crank and end cap: crank, end cap going onto the shaft bar."></figure><ol><li>The hollow side of each one faces out.</li><li>Push until the two small hooks on the bar spring open inside the hollow.</li><li>To crank with your left hand, swap the crank and the cap now.</li></ol>
+<h3 id="step-5">Step 5. Snap the shaft into the box</h3><figure><img src="img/hippogriff-5.webp" width="640" height="689" loading="lazy" alt="Snap the shaft into the box: shaft bar going onto the frame."></figure><ol><li>Face the open front of the box. The flat side of the grip is the back.</li><li>Line up the round ends of the cams with the openings in the two side walls.</li><li>Press evenly with both thumbs until both sides click in.</li></ol>
+<h3 id="step-6">Step 6. Test the crank</h3><figure><img src="img/hippogriff-6.webp" width="640" height="590" loading="lazy" alt="Test the crank: everything put together so far, with an arrow showing the crank turning."></figure><ol><li>Turn the crank. It should go round freely, with no rubbing.</li><li>If it feels stiff, rub candle wax on the rims of the cams and on their round ends.</li><li>Get this right now. The hippogriff is hard to take off again.</li></ol>
+<h3 id="step-7">Step 7. Set the hill on the box</h3><figure><img src="img/hippogriff-7.webp" width="640" height="689" loading="lazy" alt="Set the hill on the box: hill going onto the frame."></figure><ol><li>The small ledge with three pegs goes to the front.</li><li>Lower the hill over the two tall hooks and the two rails until it lies flat.</li><li>It stays loose until the feathered back clicks on.</li></ol>
+<h3 id="step-8">Step 8. Press on the three pumpkins</h3><figure><img src="img/hippogriff-8.webp" width="640" height="689" loading="lazy" alt="Press on the three pumpkins: pumpkin going onto the hill."></figure><ol><li>Push each one down over a peg, flat side down.</li><li>The tip of the peg stays showing as the stem.</li></ol>
+<h3 id="step-9">Step 9. Stand the body on the hill</h3><figure><img src="img/hippogriff-9.webp" width="640" height="689" loading="lazy" alt="Stand the body on the hill: body going onto the hill."></figure><ol><li>The clawed feet go to the front and the hooves to the back.</li><li>Lower it over the hooks and the block on top of the hill until all four feet touch.</li><li>Hold it there for the next steps, since it’s still loose.</li></ol>
+<h3 id="step-10">Step 10. Drop in the three rods</h3><figure><img src="img/hippogriff-10.webp" width="640" height="689" loading="lazy" alt="Drop in the three rods: neck rod, wing rod going onto the frame."></figure><ol><li>The longest rod goes in the middle. Either end can go down.</li><li>The two shorter ones go in the side slots, with the wide round foot down and the small round button up.</li><li>Turn the crank. All three should bob up and down, and fall by themselves.</li></ol>
+<h3 id="step-11">Step 11. Join the two halves of the head</h3><figure><img src="img/hippogriff-11.webp" width="640" height="556" loading="lazy" alt="Join the two halves of the head: head half, eye rod, beak going onto the head half."></figure><ol><li>Hold the halves flat side to flat side.</li><li>Push the amber eye rod through both, until an eye shows on each side.</li><li>Push the beak onto the square peg, with the hook pointing down.</li></ol>
+<h3 id="step-12">Step 12. Set the neck in its cradle</h3><figure><img src="img/hippogriff-12.webp" width="640" height="689" loading="lazy" alt="Set the neck in its cradle: head half going onto the body."></figure><ol><li>Lower the crossbar of the neck into the round groove on top of the body, beak to the front.</li><li>The pad under the neck rests on the middle rod.</li></ol>
+<h3 id="step-13">Step 13. Click the feathered back on</h3><figure><img src="img/hippogriff-13.webp" width="640" height="689" loading="lazy" alt="Click the feathered back on: feathered back going onto the body."></figure><ol><li>Turn the crank until the middle rod is at its lowest, and tip the head forward into a full bow.</li><li>Lower the feathered back over the crossbar and the two hooks.</li><li>Press straight down until both hooks click. That one click holds the hill, body and neck.</li></ol>
+<h3 id="step-14">Step 14. Snap on the wings</h3><figure><img src="img/hippogriff-14.webp" width="640" height="484" loading="lazy" alt="Snap on the wings: wing going onto the body."></figure><ol><li>Each wing sweeps up and back, with the long feathers at the tip.</li><li>Turn the crank until the side rods are at their lowest.</li><li>Come in from the side and a little above, so the lever of the wing stays on top of its rod.</li><li>Push the jaws onto the axle in the shoulder until they click.</li></ol>
+<h3 id="step-15">Step 15. Turn the crank and take a bow</h3><figure><img src="img/hippogriff-15.webp" width="640" height="587" loading="lazy" alt="Turn the crank and take a bow: everything put together so far, with an arrow showing the crank turning."></figure><ol><li>Hold the grip in one hand and keep the hippogriff upright. Turn the crank with the other hand.</li><li>On every turn it should bow once and beat its wings three times.</li></ol>
+<h2>If something isn’t right</h2><ul><li><strong>The crank is stiff.</strong> Rub candle wax on the rims of the cams and on their round ends.</li><li><strong>The head or a wing sticks.</strong> Rub candle wax on its rod. The rod has to fall by its own weight.</li><li><strong>A wing doesn’t move.</strong> Check that its lever sits on top of the rod, not beside or below it.</li><li><strong>The wings don’t beat together.</strong> One wing cam is on the wrong way round. Match its flattened corner to the bar.</li></ul>
+<h2>Using it</h2><ul><li>Hold it upright. The moving parts fall back by gravity, so it won’t work lying down.</li><li>Keep fingers out of the open box while you crank.</li><li>It can stand on a shelf, but it tips over if it’s leaned back about 11 degrees.</li></ul>
+<h2 id="change">Changing a part</h2><p>The <a href="https://github.com/Nrico/crank-toys/tree/main/design/hippogriff">design files</a> describe each part in plain text, with its sizes and gaps at the top. If you print one, please <a href="https://github.com/Nrico/crank-toys/issues">tell me how it went</a>. That’s how the fits will get better.</p>
+</main></body></html>

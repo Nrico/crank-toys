@@ -1,0 +1,26 @@
+partdown 2
+part "Wing rod" {
+  material "PLA"
+  color "#7d8896"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param length: length = 58.7 "Foot to tip"
+  param width: length = 11 "Width"
+  param t: length = 6 "Thickness"
+  // Flat rod with a round foot that rides on the cam
+  sketch side_view on yz(-t / 2) { bar = circle(d: width) + rect(width, length + t / 2, center: [0, (length + t / 2) / 2]) }
+  bar = extrude(side_view, t)
+  // Rounded across its top, where the wing's lever rocks on it
+  sketch nose on xz { keep_in = rect(t, length + 10, center: [0, length / 2 - 5]) + circle(d: t, center: [0, length]) }
+  rounded = cut(nose, outside: true)
+  // Round button on top, since the wings are swept back and tilt both ways
+  sketch top_plan on yz { keep_all = rect(60, length + 40, center: [0, (length + 40) / 2 - 41]) }
+  shorter = cut(top_plan, outside: true)
+  sketch button_side on xz { half = circle(d: t, center: [0, length]) & rect(20, 20, center: [10, length]) }
+  button = revolve(button_side, axis: y)
+  frame foot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tip_right = place(origin: [0, 0, length], z: [0.46947156, -0.88294759, 0], x: [0.88294759, 0.46947156, 0])
+  frame tip_left = place(origin: [0, 0, length], z: [-0.46947156, -0.88294759, 0], x: [-0.88294759, 0.46947156, 0])
+  frame print_bed = place(origin: [-t / 2, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

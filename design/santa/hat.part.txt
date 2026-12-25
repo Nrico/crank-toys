@@ -1,0 +1,28 @@
+partdown 2
+part "Hat" {
+  material "PLA"
+  color "#c62828"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  // Hat that leans over to one side
+  hat = sculpt([
+    limb([[0, 0, 254], [1, 1, 266], [6, 2, 279], [14, 3, 288]], d: [[41, 41, 30], [33, 33, 26], [20, 20, 18], [11, 11, 10]]),
+    raise(limb([[-20, -14, 262], [0, -20, 268], [20, -10, 266]], d: 1.4), by: -0.7, blend: 1.2),
+    raise(limb([[-16, -10, 274], [2, -14, 277], [18, -6, 274]], d: 1.4), by: -0.7, blend: 1.2)
+  ], blend: 3, detail: 0.5)
+  sketch low on xy(256.1) { all = rect(200, 200) }
+  flat_low = cut(low, depth: 60)
+  // Presses onto the head's crown by eight thin ribs
+  sketch crown_plan on xy(256.1) {
+    room = circle(r: 14.4) - rect(40, 10, center: [0, 17.9])
+    ribs = spin(circle(d: 1.1, center: [14.55, 0]), count: 9)
+    way = room - ribs
+  }
+  crown_way = cut(crown_plan, from: -8.4, depth: 8.4)
+  top_plug = cut(above: xy(290))
+  sketch peg_plan on xy(289) { peg = rect(4.75, 4.2, center: [14, 3]) - rect(1.4, 8, center: [14, 3]) }
+  peg = extrude(peg_plan, 7)
+  frame head_place = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tip = place(origin: [14, 3, 290], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 256.1], z: [0, 0, -1], x: [1, 0, 0])
+}

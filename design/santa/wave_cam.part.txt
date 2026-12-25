@@ -1,0 +1,30 @@
+partdown 2
+part "Wave cam" {
+  material "PLA"
+  color "#c62828"
+  made by print(walls: 4, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  param lobes: count = 2 "Lobes"
+  param mid: length = 22 "Middle rod height"
+  param lift: length = 6 in 3..6 "Lift"
+  param foot: length = 5.5 "Radius of the rod's foot"
+  param journal: length = 15 in 14.6..15.2 "Bearing journal"
+
+  // Two lobes, so he waves twice for each turn
+  let far = formula(t, is: mid - lift / 2 * cos(lobes * t * 1 deg))
+  let slope = formula(t, is: lobes * lift / 2 * sin(lobes * t * 1 deg))
+  let long = formula(t, is: sqrt(far(t) * far(t) + slope(t) * slope(t)))
+  let px = formula(t, is: far(t) * cos(t * 1 deg) - foot * (far(t) * cos(t * 1 deg) + slope(t) * sin(t * 1 deg)) / long(t))
+  let py = formula(t, is: far(t) * sin(t * 1 deg) - foot * (far(t) * sin(t * 1 deg) - slope(t) * cos(t * 1 deg)) / long(t))
+  sketch profile on xy { outline = spline(plot(t, from: 0, to: 350, count: 36, at: [px(t), py(t)])) }
+  drum = extrude(profile, 22.1)
+  // The round end that turns in the box's bearing
+  sketch journal_plan on xy(21.6) { round = circle(d: journal) }
+  journal_rod = extrude(journal_plan, 13)
+  journal_tip = chamfer(edges(journal_rod.end, journal_rod.sides), 0.5)
+  sketch key on xy { hole = turn(polygon([[4.2, 1.68], [1.68, 4.2], [-3.4, 4.2], [-4.2, 3.4], [-4.2, -3.4], [-3.4, -4.2], [3.4, -4.2], [4.2, -3.4]]), 45 deg) }
+  key_hole = cut(key)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rim = track(profile)
+  frame print_bed = place(drum.bottom, at: [0, 0])
+}

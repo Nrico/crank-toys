@@ -1,0 +1,78 @@
+partdown 2
+part "Body" {
+  material "PLA"
+  color "#c79f74"
+  // why: only a sliver under one paw leans past 60 degrees, which prints cleanly enough
+  made by print(walls: 3, infill: 15, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+  param pivot_y: length = 11.5 "Neck pin, front to back"
+  param pivot_z: length = 208 "Neck pin height"
+
+  // Sitting hare: rump, haunches, chest, folded paws and tail
+  hare = sculpt([
+    limb([[0, 12, 162], [0, 10, 173], [0, 7, 181]], d: [[55, 57, 50], [44, 42, 32], [28, 27, 17]]),
+    ball([15.8, 6, 160], d: [27.4, 48, 38], pair: true),
+    ball([0, -3, 174], d: [26, 21, 24]),
+    // Arms with elbows out, one paw laid over the other on the belly
+    limb([[12, 0, 184], [21, -5, 176.5], [15, -13, 169.5], [3.5, -19, 168.5]], d: [9, 8.5, 7.5, 7.5], blend: 1.2),
+    limb([[-12, 0, 184], [-21, -5, 175], [-15, -13, 166.5], [-3, -17.5, 163.5]], d: [9, 8.5, 7.5, 7.5], blend: 1.2),
+    raise(limb([[4.4, -24, 170], [0.4, -23.5, 169.8]], d: 0.7), by: -0.6, blend: 0.6),
+    raise(limb([[4.4, -24, 167.4], [0.4, -23.5, 167.4]], d: 0.7), by: -0.6, blend: 0.6),
+    raise(limb([[-4.4, -22, 164.6], [-0.4, -22, 164.6]], d: 0.7), by: -0.6, blend: 0.6),
+    raise(limb([[-4.4, -22, 162.2], [-0.4, -22, 162.2]], d: 0.7), by: -0.6, blend: 0.6),
+    ball([0, 41, 163], d: [19, 17, 19], blend: 3)
+  ], blend: 6, detail: 0.6)
+  sketch floor_plan on xy(150) { all = rect(200, 200) }
+  sole = cut(floor_plan, depth: 40)
+
+  // Neck blade that the head rocks on
+  sketch neck_side on yz(-5) { blade = slot(from: [pivot_y, 176], to: [pivot_y, pivot_z], width: 11) }
+  neck = extrude(neck_side, 10)
+  sketch neck_hole on yz { bore = circle(d: 5.4, center: [pivot_y, pivot_z]) }
+  neck_bore = cut(neck_hole)
+
+  // Slot for the head rod
+  sketch rod_plan on xy(200) { way = rect(6.7, 11.7) }
+  rod_way = cut(rod_plan, depth: 60)
+
+  // The legs plug in here from the front, and click
+  sketch leg_plan on xz(50) {
+    way = rect(12.6, 13, center: [16, 159.2])
+    ways = way + mirror(way, across: y)
+  }
+  leg_ways = cut(leg_plan, depth: 63)
+  sketch catch_side on yz {
+    room = polygon([[5.8, 165], [5.8, 165.7], [7.6, 167.5], [13.5, 167.5], [13.5, 165]])
+  }
+  catch_right = cut(catch_side, from: -22.3, depth: 12.6)
+  catch_left = cut(catch_side, from: 9.7, depth: 12.6)
+  sketch knee_room on xz(50) {
+    room = rect(12.6, 17, center: [16, 157.2])
+    rooms = room + mirror(room, across: y)
+  }
+  knee_rooms = cut(knee_room, depth: 36.5)
+
+  // Pockets for the frame's rails and hooks
+  sketch rail_plan on xy(155.5) {
+    rail = rect(3.6, 36, center: [6.5, 11])
+    rails = rail + mirror(rail, across: y)
+  }
+  rail_ways = cut(rail_plan, depth: 6)
+  sketch hook_side on xz(-17.7) {
+    room = polygon([[9.6, 149], [16.6, 149], [14.6, 151.6], [14.6, 167.4], [16, 168.8], [16, 172.6], [10.3, 172.6], [10.3, 151.6]])
+    rooms = room + mirror(room, across: y)
+  }
+  hook_ways = cut(hook_side, depth: 10.6)
+
+  sketch root_room on xy(151.6) {
+    room = rect(8, 13, center: [13, 22.8])
+    rooms = room + mirror(room, across: y)
+  }
+  root_rooms = cut(root_room, depth: 3)
+
+  frame world_place = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame neck_pin = place(origin: [0, pivot_y, pivot_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame leg_right = place(origin: [10, 0, 150], z: [1, 0, 0], x: [0, 1, 0])
+  frame leg_left = place(origin: [-22, 0, 150], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, 0, 150], z: [0, 0, -1], x: [1, 0, 0])
+}

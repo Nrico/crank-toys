@@ -1,0 +1,17 @@
+partdown 2
+part "Buckle" {
+  material "PLA"
+  color "#e0a526"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param t: length = 2.4 "Thickness"
+  // Square buckle whose split peg goes through the belt into the coat
+  sketch plan on xz(38.4) { plate = rect(16, 11, center: [0, 171.8], corner: 2.5) }
+  plate = extrude(plan, t)
+  sketch inlay_plan on plate.front { ring = rect(11, 6, center: [0, 171.8], corner: 1) - rect(3, 6, center: [1.5, 171.8]) }
+  inlay = cut(inlay_plan, depth: 1)
+  sketch peg_plan on xz(29) { peg = rect(5.75, 5.2, center: [0, 171.8]) - rect(1.6, 8, center: [0, 171.8]) }
+  peg = extrude(peg_plan, 9.6)
+  frame world_place = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.front, at: [0, 171.8])
+}

@@ -1,0 +1,60 @@
+partdown 2
+part "Head" {
+  material "PLA"
+  color "#efb794"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  param pivot_y: length = 11.5 "Neck pin, front to back"
+  param pivot_z: length = 224 "Neck pin height"
+  param pad: length = 220 "Where the rod pushes"
+
+  // Round face with a big nose, cheeks and eyes squeezed shut with laughing
+  face = sculpt([
+    ball([0, 0, 237], d: [43, 42, 42]),
+    ball([13, 11, 226], d: [10, 14, 15], pair: true, blend: 3),
+    ball([10.5, -14.5, 235.5], d: [12, 11, 10], pair: true, blend: 2),
+    ball([0, -22, 236], d: [10, 9, 9], blend: 1),
+    raise(limb([[4.6, -20, 240.6], [8, -19, 243.6], [11.6, -17, 240.8]], d: [[1.5, 12, 1.5]], pair: true), by: -1.1, blend: 0.6),
+    raise(limb([[14, -15, 243.4], [16.8, -12.5, 244.6]], d: [[1, 8, 1]], pair: true), by: -0.6, blend: 0.6)
+  ], blend: 4, detail: 0.45)
+  // Flat top and round crown that carry the hat
+  sketch top_plan on xy(248) { all = rect(200, 200) }
+  top = cut(top_plan, from: -40, depth: 40)
+  sketch crown_plan on xy(247) { crown = circle(r: 14) - rect(40, 10, center: [0, 17.5]) }
+  crown = extrude(crown_plan, 17)
+  // Sloped shoulder, so the head prints upside down without supports
+  sketch slope_plan on xz { half = polygon([[0, 247.5], [19, 247.5], [19, 248], [13.5, 253.5], [0, 253.5]]) }
+  slope = revolve(slope_plan, axis: y)
+  crown_tip = cut(above: xy(263.99))
+  // Flat front that the beard lies against
+  sketch front_plan on yz { room = rect(60, 60, center: [-43, 201]) }
+  front = cut(front_plan)
+
+  // Pocket for the neck and the rod
+  sketch pocket_side on yz {
+    around = circle(r: 6.3, center: [pivot_y, pivot_z])
+    below = polygon([[-9, 170], [-9, pad], [4.3, pad], [4.3, pivot_z], [pivot_y + 6.3, pivot_z], [pivot_y + 6.3, pivot_z - 2], [pivot_y + 18, 170]])
+    pocket = around + below
+  }
+  pocket = cut(pocket_side, depth: 11.2, from: -5.6)
+
+  // Socket that the mouth's two prongs click into
+  sketch mouth_plan on xz(13) { way = rect(9.4, 3.7, center: [0, 224.35]) }
+  mouth_way = cut(mouth_plan, depth: 12)
+  sketch catch_plan on xz(5.2) { way = rect(10.8, 3.7, center: [0, 224.35]) }
+  catch_way = cut(catch_plan, depth: 4.2)
+
+  // Pin through the ears, sunk out of sight
+  sketch pin_plan on yz { bore = circle(d: 5.3, center: [pivot_y, pivot_z]) }
+  pin_bore = cut(pin_plan)
+  sketch sink_plan on yz(35.5) { sink = circle(d: 10, center: [pivot_y, pivot_z]) }
+  sink_right = cut(sink_plan, depth: 20)
+  sketch sink_plan_left on yz(-15.5) { sink = circle(d: 10, center: [pivot_y, pivot_z]) }
+  sink_left = cut(sink_plan_left, depth: 20)
+
+  frame neck_pin = place(origin: [0, pivot_y, pivot_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin_seat = place(origin: [-15.5, pivot_y, pivot_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame push = place(origin: [0, 0, pad - 5.5], z: [1, 0, 0], x: [0, 1, 0])
+  frame head_place = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 263.99], z: [0, 0, 1], x: [1, 0, 0])
+}

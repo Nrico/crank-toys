@@ -1,0 +1,27 @@
+partdown 2
+part "Bow cam" {
+  material "PLA"
+  color "#d9772b"
+  made by print(walls: 4, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  param low: length = 17.5 "Rod height in the bow"
+  param lift: length = 8.28 in 5..8.28 "Depth of the bow"
+  param pause: length = 35 in 15..50 "Half the pause at the bottom, in degrees"
+  param foot: length = 5.5 "Radius of the rod's foot"
+  param width: length = 18.4 "Width"
+
+  // Proud, then a slow bow with a pause at the bottom, then up again
+  let part_way = formula(t, is: max(0, min(1, (abs(t - 180) - pause) / 100)))
+  let far = formula(t, is: low + lift * (1 - cos(180 deg * part_way(t))) / 2)
+  let slope = formula(t, is: (t - 180) / max(abs(t - 180), 0.001) * 0.9 * lift * sin(180 deg * part_way(t)))
+  let long = formula(t, is: sqrt(far(t) * far(t) + slope(t) * slope(t)))
+  let px = formula(t, is: far(t) * cos(t * 1 deg) - foot * (far(t) * cos(t * 1 deg) + slope(t) * sin(t * 1 deg)) / long(t))
+  let py = formula(t, is: far(t) * sin(t * 1 deg) - foot * (far(t) * sin(t * 1 deg) - slope(t) * cos(t * 1 deg)) / long(t))
+  sketch profile on xy(-width / 2) { outline = spline(plot(t, from: 0, to: 355, count: 72, at: [px(t), py(t)])) }
+  drum = extrude(profile, width)
+  sketch key on xy { hole = turn(polygon([[4.2, 1.68], [1.68, 4.2], [-3.4, 4.2], [-4.2, 3.4], [-4.2, -3.4], [-3.4, -4.2], [3.4, -4.2], [4.2, -3.4]]), 45 deg) }
+  key_hole = cut(key)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rim = track(profile)
+  frame print_bed = place(drum.bottom, at: [0, 0])
+}

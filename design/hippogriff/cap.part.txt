@@ -1,0 +1,22 @@
+partdown 2
+part "End cap" {
+  material "PLA"
+  color "#e8a020"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param size: length = 28 "Width"
+  param t: length = 9 "Thickness"
+  sketch plan on xy {
+    disc = circle(d: size)
+    bites = spin(circle(d: 6, center: [size / 2 + 1.4, 0]), count: 10)
+    outline = round(disc - bites, 1)
+  }
+  body = extrude(plan, t)
+  soft = chamfer(edges(body.top, body.sides), 1)
+  sketch key on xy { hole = turn(polygon([[4.2, 1.68], [1.68, 4.2], [-3.4, 4.2], [-4.2, 3.4], [-4.2, -3.4], [-3.4, -4.2], [3.4, -4.2], [4.2, -3.4]]), 45 deg) }
+  key_hole = cut(key)
+  sketch recess_plan on body.top { recess = circle(d: 15) }
+  recess = cut(recess_plan, depth: t - 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

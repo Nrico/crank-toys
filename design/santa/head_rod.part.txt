@@ -1,0 +1,18 @@
+partdown 2
+part "Head rod" {
+  material "PLA"
+  color "#e9e2d0"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param length: length = 77.5 "Between the two round ends"
+  param width: length = 11 "Width"
+  param t: length = 6 "Thickness"
+  // Flat rod with a round foot on the cam and a round tip under the chin; both ends are alike
+  sketch side_view on yz(-t / 2) { bar = slot(from: [0, 0], to: [0, length], width: width) }
+  bar = extrude(side_view, t)
+  soft = chamfer(edges(bar.start + bar.end, bar.sides), 0.5)
+  frame foot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tip = place(origin: [0, 0, length], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(bar.start, at: [0, 0])
+}

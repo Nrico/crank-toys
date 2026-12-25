@@ -1,0 +1,36 @@
+partdown 2
+part "Belly arm" {
+  material "PLA"
+  color "#c62828"
+  made by print(walls: 4, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  param grip: length = 5.5 in 5.3..5.8 "Snap opening"
+
+  // Sleeve that comes over the shoulder and round the belly
+  sleeve = sculpt([
+    limb([[-25, -1, 7], [-35.5, -12, 0], [-31, -29, -7.6], [-10.4, -42, -10.8]], d: [[13, 13, 13], [15, 14, 15], [14.5, 14, 14.5], [13, 13, 13.5]])
+  ], blend: 2, detail: 0.5)
+  frame wrist = place(origin: [-9.5, -42.8, -10.9], z: [0.70710678, -0.70710678, 0], x: [0, 0, 1])
+  sketch end_plan on wrist { all = rect(60, 60) }
+  sleeve_end = cut(end_plan, depth: 30, from: -30)
+  // Flat back, for the bed
+  sketch back_plan on xz(-4.2) { all = rect(300, 300) }
+  back = cut(back_plan, depth: 60)
+  // Jaws on the axle, and the lever that the rod lifts
+  sketch plate_plan on xz(-4.2) {
+    plate = polygon([[4.4, -5.8], [-16, -5.8], [-28, 5], [-26, 12.5], [-16, 10.5], [-6, 5.8], [4.4, 5.8]], corner: 0.6)
+  }
+  plate = extrude(plate_plan, 8.4)
+  // Snaps over the axle, with slits so the two jaws can bend
+  sketch jaw_plan on xz(4.4) {
+    seat = circle(d: 6.4)
+    way_in = polygon([[0, -grip / 2], [2.2, -grip / 2], [6, -4.2], [6, 4.2], [2.2, grip / 2], [0, grip / 2]])
+    slit = slot(from: [0, 0], to: [-11, 0], width: 1.5)
+  }
+  jaw = cut(jaw_plan, depth: 8.8)
+  sketch peg_plan on wrist { peg = rect(5.75, 5.2) - rect(1.6, 8) }
+  peg = extrude(peg_plan, 7.5, from: -1)
+  frame axle_at = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame push = place(origin: [-10, 0, -8.8], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 4.2, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

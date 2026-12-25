@@ -1,0 +1,76 @@
+partdown 2
+part "Frame and grip" {
+  material "PLA"
+  color "#2a9d9b"
+  made by print(walls: 4, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param shaft_z: length = 118 "Shaft height"
+  param inner: length = 42 "Inside width of the box"
+  param wall: length = 5 "Side wall"
+  param bore: length = 15.5 in 15.3..15.9 "Shaft bearing"
+  param mouth: length = 13.8 in 13.4..14.4 "Bearing mouth"
+  let half = inner / 2 + wall
+
+  // Flared foot, so it can stand on a shelf
+  sketch foot_plan on xy { outline = rect(64, 48, center: [0, 4], corner: [20, 20, 5, 5]) }
+  foot = extrude(foot_plan, 8)
+
+  // Hand grip: flat at the back, where it lies on the print bed
+  let ring_of = formula(w, d, is: polygon([[-w / 2 + 6, 28], [-w / 2, 22], [-w / 2, 28 - d + 10], [-w / 2 + 9, 28 - d], [w / 2 - 9, 28 - d], [w / 2, 28 - d + 10], [w / 2, 22], [w / 2 - 6, 28]], corner: 4))
+  sketch grip_a on xy(6) { outline = ring_of(46, 38) }
+  sketch grip_b on xy(24) { outline = ring_of(32, 28) }
+  sketch grip_c on xy(46) { outline = ring_of(35, 31) }
+  sketch grip_d on xy(68) { outline = ring_of(33, 29) }
+  sketch grip_e on xy(86) { outline = ring_of(46, 38) }
+  grip = loft([grip_a, grip_b, grip_c, grip_d, grip_e])
+
+  // Cam box, open at the front and the back so the cams show
+  sketch box_side on yz(-half) { outline = rect(40, 66, center: [8, 117], corner: 3) }
+  box = extrude(box_side, 2 * half)
+  sketch window_front on xz { window = rect(inner, 57, center: [0, 117.5], corner: 1.2) }
+  opening = cut(window_front)
+
+  // Bearings: the shaft snaps in from the front between two springy prongs
+  sketch bearing on yz {
+    seat = circle(d: bore, center: [0, shaft_z])
+    way_in = polygon([[0, shaft_z - mouth / 2], [-6, shaft_z - mouth / 2], [-13, shaft_z - mouth / 2 - 3], [-13, shaft_z + mouth / 2 + 3], [-6, shaft_z + mouth / 2], [0, shaft_z + mouth / 2]])
+    // why: these slits let the prongs bend over a long length
+    slit_a = slot(from: [2.5, shaft_z + 7.5], to: [14, shaft_z + 8.4], width: 1.4)
+    slit_b = slot(from: [2.5, shaft_z - 7.5], to: [14, shaft_z - 8.4], width: 1.4)
+    slit_c = slot(from: [-14, shaft_z + 12.6], to: [14, shaft_z + 12.4], width: 1.4)
+    slit_d = slot(from: [-14, shaft_z - 12.6], to: [14, shaft_z - 12.4], width: 1.4)
+  }
+  bearings = cut(bearing)
+
+  // Side windows show the cams
+  sketch side_windows on yz {
+    upper = rect(28, 8, center: [8, shaft_z + 20.5], corner: 3)
+    lower = rect(28, 8, center: [8, shaft_z - 20.5], corner: 3)
+  }
+  side_open = cut(side_windows)
+
+  // Slot that guides the head rod
+  sketch rod_slot on xy(155) { way = rect(6.7, 11.7, corner: 0.8) }
+  rod_way = cut(rod_slot, depth: 12)
+
+  // Rails that line the body up
+  sketch rail_plan on xy(149) {
+    rail = rect(3, 35, center: [6.5, 10.5])
+    rails = rail + mirror(rail, across: y)
+  }
+  rails = extrude(rail_plan, 6)
+
+  // Two springy hooks hold the body down
+  sketch hook_side on xz(-18) {
+    arm = polygon([[11.6, 149], [14.2, 149], [14.2, 167.4], [15.4, 168.6], [15.4, 169.2], [13.6, 172], [11.6, 172]])
+    arms = arm + mirror(arm, across: y)
+  }
+  hooks = extrude(hook_side, 10, down: true)
+  hook_root = fillet(edges(box.top, hooks, concave), 1.2)
+
+  frame world_place = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shaft = place(origin: [0, 0, shaft_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame rod = place(origin: [0, 0, shaft_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(box.back, at: [0, 0])
+}

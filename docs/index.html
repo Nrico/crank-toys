@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crank Toys</title><meta name="description" content="Four hand-cranked toys to 3D print: a kicking jackalope, a laughing Santa, a bowing hippogriff and a snowy owl. Turn the crank on the page to see them move."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 24 24 8' stroke='%231c1d1f' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M8 24 24 8' stroke='%23f2b632' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='8' r='6' fill='%23d8321f' stroke='%231c1d1f' stroke-width='2.500'/%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Grandstander:wght@800&display=swap"><style>:root{--ink:#1c1d1f;--paper:#fff;--stage:#f2b632;--red:#d8321f}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.55 "Atkinson Hyperlegible","Avenir Next","Segoe UI",system-ui,sans-serif}
+h1,h2,h3,.big{font-family:Grandstander,"Chalkboard SE","Comic Sans MS",sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}
+code{font:.9em/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.button{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:10px;border:2.5px solid var(--ink)}
+.button:hover{background:#3b3d42}
+.button.plain{background:none;color:var(--ink)}
+.button.plain:hover{background:#ffffff70}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+
+/* front page */
+#stage{background:var(--stage);border-bottom:3px solid var(--ink);transition:background .25s}
+#stage .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(0,3fr);gap:20px clamp(16px,3vw,44px);align-items:center;padding-top:28px;padding-bottom:28px}
+#say h1{font-size:clamp(44px,6vw,84px)}
+#say p{margin-top:16px;max-width:34ch}
+#toy{position:relative;touch-action:pan-y}
+#toy canvas{display:block;width:auto;max-width:100%;max-height:min(78vh,700px);margin:0 auto}
+#wheel{display:block;width:min(100%,230px);margin:0 auto;touch-action:none;cursor:grab;border-radius:50%}
+#wheel:active{cursor:grabbing}
+#hint{text-align:center;font-weight:700;margin-top:10px}
+#pick{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:3px solid var(--ink)}
+#pick button{border:0;border-left:3px solid var(--ink);background:var(--c);padding:14px 10px 12px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;text-align:left}
+#pick button:first-child{border-left:0}
+#pick img{height:96px;width:auto;justify-self:end}
+#pick button[aria-checked=true]{box-shadow:inset 0 -9px var(--ink)}
+#pick button:focus-visible{outline-offset:-8px}
+#pick .big{font-size:clamp(16px,1.6vw,22px)}
+#about{padding-top:44px;padding-bottom:56px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px clamp(28px,6vw,90px)}
+#about h2{font-size:28px;margin-bottom:8px}
+#about h2:not(:first-child){margin-top:32px}
+#about p,#about li{max-width:62ch}
+#about p+p{margin-top:.7em}
+#do{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.note{background:#ffe9e4;border:2.5px solid var(--red);border-radius:12px;padding:20px 22px}
+.note h2{color:#a81f10}
+
+/* build pages */
+.sheet{max-width:860px;margin:0 auto;padding:28px 18px 64px}
+.sheet h1{font-size:clamp(38px,7vw,62px)}
+.sheet h2{font-size:30px;margin:52px 0 12px}
+.sheet h3{font-size:23px;margin:44px 0 12px}
+.sheet p+p{margin-top:.7em}
+.sheet ul,.sheet ol{padding-left:1.4em}.sheet li{margin:.35em 0}
+.sheet img{display:block;width:100%;height:auto;border-radius:10px}
+.sheet figure{margin:0 0 14px;background:#e6e9e4;border-radius:10px}
+.sheet figure img{max-width:640px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:center;background:var(--stage);border-radius:16px;padding:28px;margin-top:18px}
+.top ul{margin-top:14px;padding-left:1.2em}.top img{border-radius:0}
+.sheet .note{margin-top:22px}.sheet .note h2{margin:0 0 6px;font-size:22px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1.5px solid #c9ccc6}
+@media(max-width:900px){#stage .wrap{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}#say{grid-column:1/-1}#toy canvas{max-height:56vh}#say h1 br{display:none}#pick{grid-template-columns:1fr 1fr}#pick button:nth-child(3){border-left:0}#pick button:nth-child(n+3){border-top:3px solid var(--ink)}#about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.top{grid-template-columns:1fr}.top img{max-width:220px;margin:0 auto}#pick img{height:70px}}
+@media print{@page{margin:12mm}body{font-size:11pt}.no-print{display:none}.sheet{padding:0}.sheet figure img{max-height:78mm;width:auto}.sheet h3,.sheet h2{break-after:avoid;margin-top:1.1em}figure,li{break-inside:avoid}.sheet figure{break-after:avoid}}
+</style></head><body><main>
+<div id="stage"><div class="wrap"><div id="say"><h1>Crank<br> Toys</h1><p>Four toys to 3D print and snap together. No motor, no batteries. Turn the crank and the cams inside do the rest.</p><h2 id="name" style="font-size:30px;margin-top:30px"></h2><p id="does" style="margin-top:6px"></p><div id="do"><a class="button" id="build">How to build it</a><a class="button plain" id="get">Print files</a></div></div>
+<div id="toy"><canvas role="img" width="506" height="682"></canvas></div>
+<div><svg id="wheel" viewBox="0 0 200 200" role="slider" tabindex="0" aria-label="Crank" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"><circle cx="100" cy="100" r="92" fill="#ffffff55" stroke="#1c1d1f" stroke-width="2.500" stroke-dasharray="3 9" stroke-linecap="round"/><g id="arm"><path d="M100 100V36" stroke="#1c1d1f" stroke-width="41" stroke-linecap="round"/><path d="M100 100V36" stroke="#e0a11b" stroke-width="35" stroke-linecap="round"/><circle cx="100" cy="36" r="24" fill="#d8321f" stroke="#1c1d1f" stroke-width="3"/><ellipse cx="93" cy="28" rx="7" ry="5" fill="#fff" opacity=".6"/><path d="M91 91h14l4 4v14H91z" fill="#f4ead6" stroke="#1c1d1f" stroke-width="2.500"/></g></svg><p id="hint">Drag the crank round</p></div></div></div>
+<div id="pick" role="radiogroup" aria-label="Toy"><button type="button" role="radio" style="--c:#f2b632"><img src="img/jackalope.webp" width="71" height="96" alt=""><span class="big">Kicking jackalope</span></button><button type="button" role="radio" style="--c:#a8d5e8"><img src="img/santa.webp" width="71" height="96" alt=""><span class="big">Laughing Santa</span></button><button type="button" role="radio" style="--c:#e98d5b"><img src="img/hippogriff.webp" width="71" height="96" alt=""><span class="big">Bowing hippogriff</span></button><button type="button" role="radio" style="--c:#8fb7a0"><img src="img/owl.webp" width="71" height="96" alt=""><span class="big">Snowy owl</span></button></div>
+<div class="wrap" id="about"><div><h2>How they work</h2><p>Each toy stands on a box with a hand grip. Turning the crank turns a row of cams, which are wheels that aren’t round. Every bump on a cam pushes up a rod or a leg, and gravity brings it back down.</p><p>So the shape of a cam is the toy’s script. Santa’s laugh cam has three bumps close together and then a flat stretch, and that’s why he goes ho, ho, ho and stops for breath.</p>
+<h2>What you need</h2><ul style="padding-left:1.2em"><li>A 3D printer with a bed of about 256 mm, and PLA or PETG</li><li>215 to 365 g of filament for a toy, in five to eight colors or just one</li><li>A craft knife, and a plain candle to wax the cams</li></ul><p id="facts" style="margin-top:12px;font-weight:700"></p></div>
+<div><div class="note"><h2>Not printed yet</h2><p>None of these toys has been printed yet. They work in a computer simulation, but snaps and gaps often need small changes on a real printer. Print the small test pieces first.</p><p>They’re display pieces for adults. They have small parts and haven’t been checked for child safety, so keep them away from young children.</p></div><p style="margin-top:22px"><a href="https://github.com/Nrico/crank-toys">All the files on GitHub</a>. If you print one, <a href="https://github.com/Nrico/crank-toys/issues">tell me how it went</a>.</p></div></div>
+</main><script>const TOYS=[{"id":"jackalope","name":"Kicking jackalope","does":"Kicks one leg, then the other, and nods its head on every turn.","facts":"Kicking jackalope: about 26 cm tall, about 215 g.","bg":"#f2b632","alt":"Kicking jackalope on its hand grip. Turn the crank to see it move."},{"id":"santa","name":"Laughing Santa","does":"Shakes with laughter three times, waves twice and rubs his belly once on every turn.","facts":"Laughing Santa: about 31 cm tall, about 321 g.","bg":"#a8d5e8","alt":"Laughing Santa on its hand grip. Turn the crank to see it move."},{"id":"hippogriff","name":"Bowing hippogriff","does":"Bows once and beats its wings three times on every turn.","facts":"Bowing hippogriff: about 31 cm tall, about 365 g.","bg":"#e98d5b","alt":"Bowing hippogriff on its hand grip. Turn the crank to see it move."},{"id":"owl","name":"Snowy owl","does":"Beats its wings three times on every turn.","facts":"Snowy owl: about 29 cm tall with the wings up, about 324 g.","bg":"#8fb7a0","alt":"Snowy owl on its hand grip. Turn the crank to see it move."}];
+"use strict";
+const N=48,COLS=8,$=id=>document.getElementById(id),cv=$("toy").querySelector("canvas"),g=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur=0,angle=0,auto=0,sheet=null,touched=false;
+const sheets={};
+function draw(){
+  const i=((Math.round(angle/360*N)%N)+N)%N;
+  if(sheet&&sheet.complete&&sheet.naturalWidth){const w=sheet.naturalWidth/COLS,h=sheet.naturalHeight/(N/COLS);if(cv.width!==w){cv.width=w;cv.height=h}g.clearRect(0,0,w,h);g.drawImage(sheet,i%COLS*w,Math.floor(i/COLS)*h,w,h,0,0,w,h)}
+  $("arm").setAttribute("transform",`rotate(${angle.toFixed(1)} 100 100)`);
+  $("wheel").setAttribute("aria-valuenow",Math.round((angle%360+360)%360));
+}
+function choose(n){
+  cur=n;const t=TOYS[n];document.documentElement.style.setProperty("--stage",t.bg);
+  [...$("pick").children].forEach((b,i)=>{b.setAttribute("aria-checked",i===n);b.tabIndex=i===n?0:-1});
+  $("name").textContent=t.name;$("does").textContent=t.does;$("facts").textContent=t.facts;cv.setAttribute("aria-label",t.alt);
+  $("build").href=t.id+".html";$("get").href="print/"+t.id+".zip";
+  sheet=sheets[t.id]??=Object.assign(new Image(),{onload:draw,src:"img/"+t.id+"-turn.webp"});
+  history.replaceState(null,"","#"+t.id);draw();if(!still)spin(1)}
+// One slow turn by itself, to show what the crank does
+function spin(turns){cancelAnimationFrame(auto);const from=angle,t0=performance.now(),ms=turns*3600;(function step(now){const f=Math.min(1,Math.max(0,(now-t0)/ms));angle=from+360*turns*f;draw();if(f<1)auto=requestAnimationFrame(step)})(t0)}
+const stop=()=>{cancelAnimationFrame(auto);if(!touched){touched=true}};
+[...$("pick").children].forEach((b,i,all)=>{b.onclick=()=>choose(i);b.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const k=(i+d+all.length)%all.length;choose(k);all[k].focus()}}});
+const wheel=$("wheel"),dirOf=e=>{const r=wheel.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
+let last=null;
+wheel.onpointerdown=e=>{stop();last=dirOf(e);wheel.setPointerCapture(e.pointerId)};
+wheel.onpointermove=e=>{if(last===null)return;const a=dirOf(e);angle+=((a-last+540)%360)-180;last=a;draw()};
+wheel.onpointerup=wheel.onpointercancel=()=>{last=null};
+wheel.onkeydown=e=>{const d={ArrowRight:7.5,ArrowUp:7.5,ArrowLeft:-7.5,ArrowDown:-7.5}[e.key];if(d){e.preventDefault();stop();angle+=d;draw()}};
+choose(Math.max(0,TOYS.findIndex(t=>"#"+t.id===location.hash)));
+</script></body></html>

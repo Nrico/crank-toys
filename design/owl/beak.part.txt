@@ -1,0 +1,22 @@
+partdown 2
+part "Beak" {
+  material "PLA"
+  color "#2b2826"
+  made by print(walls: 3, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  // Hooked beak with a springy forked tongue, printed on its side
+  sketch side_view on yz(-3) {
+    hook = polygon([[-18.9, 257.2], [-21.6, 259.9], [-23.6, 258.2], [-25.8, 254], [-27, 249], [-27.2, 245], [-26, 240.6], [-24.6, 242.6], [-23.4, 244], [-22.8, 247.2], [-18.9, 247.2]], corner: 0.8)
+    tongue = polygon([[-20, 249.2], [-6, 249.2], [-5, 248.9], [-4, 248.9], [-2.6, 249.7], [-2.6, 254.3], [-4, 255.1], [-5, 255.1], [-6, 254.8], [-20, 254.8]])
+    fork = slot(from: [-14.5, 252], to: [4, 252], width: 1.6)
+    outline = hook + tongue - fork
+  }
+  beak = extrude(side_view, 6)
+  // Pointed when seen from the front
+  sketch point_plan on xz { keep_in = polygon([[-3, 262], [3, 262], [3, 248], [0.8, 240], [-0.8, 240], [-3, 248]]) }
+  point = cut(point_plan, outside: true)
+  sketch ridge_plan on xy(300) { keep_plan = polygon([[-3, 0], [3, 0], [3, -25.6], [1.6, -27.4], [-1.6, -27.4], [-3, -25.6]]) }
+  ridge = cut(ridge_plan, outside: true)
+  frame world_place = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-3, -15, 252], z: [-1, 0, 0], x: [0, 1, 0])
+}

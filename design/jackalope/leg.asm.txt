@@ -1,0 +1,7 @@
+partdown 2
+assembly "Leg" {
+  use thigh = part("thigh.part")
+  use shin = part("shin.part")
+  // The knee, printed in place
+  joint knee = revolute(thigh.knee, shin.knee, same_way: true, free: true, limit: -42..5 deg, at: -8 deg)
+}

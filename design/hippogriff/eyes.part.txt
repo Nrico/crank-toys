@@ -1,0 +1,21 @@
+partdown 2
+part "Eyes" {
+  material "PLA"
+  color "#e8a020"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  param d: length = 8.12 in 7.9..8.3 "Diameter"
+  param length: length = 28.6 "End to end"
+  // One rod through the head; its split ends spring to hold, and look like pupils
+  sketch side_view on xz { half = path([-length / 2, 0], line([-length / 2, 1.6]), arc([-length / 2 + 1.8, d / 2], radius: 3, way: cw), line([length / 2 - 1.8, d / 2]), arc([length / 2, 1.6], radius: 3, way: cw), line([length / 2, 0])) }
+  rod = revolve(side_view, axis: x)
+  sketch slit_plan on xy {
+    slit = slot(from: [4, 0], to: [20, 0], width: 1.5)
+    slits = slit + mirror(slit, across: y)
+  }
+  slits = cut(slit_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [0, 0, 1])
+  sketch flat_plan on xy(-3.7) { all = rect(60, 60) }
+  flat = cut(flat_plan, depth: 10)
+  frame print_bed = place(origin: [0, 0, -3.7], z: [0, 0, -1], x: [1, 0, 0])
+}

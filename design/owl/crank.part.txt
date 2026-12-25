@@ -1,0 +1,32 @@
+partdown 2
+part "Crank" {
+  material "PLA"
+  color "#e0a32e"
+  made by print(walls: 4, infill: 30, in_place: true, piece: "crank")
+  or made by print(process: "SLS"), material "PA12"
+  param arm: length = 28 in 24..30 "Crank arm"
+  param t: length = 9 "Thickness"
+  param play: length = 0.5 in 0.4..0.6 "Gap round the knob"
+
+  sketch plan on xy {
+    hub = circle(d: 26)
+    link = slot(from: [0, 0], to: [0, arm], width: 13)
+    eye = circle(d: 20.6, center: [0, arm])
+    outline = round(hub + link + eye, 4)
+  }
+  body = extrude(plan, t)
+  soft = chamfer(edges(body.top, body.sides), 1)
+  sketch key on xy { hole = turn(polygon([[4.2, 1.68], [1.68, 4.2], [-3.4, 4.2], [-4.2, 3.4], [-4.2, -3.4], [-3.4, -4.2], [3.4, -4.2], [4.2, -3.4]]), 45 deg) }
+  key_hole = cut(key)
+  // Room for the shaft's snap hooks to spring open
+  sketch recess_plan on body.top { recess = circle(d: 15) }
+  recess = cut(recess_plan, depth: t - 5)
+  // Double-cone eye that traps the knob, printed in place
+  frame eye_axis = place(origin: [0, arm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  sketch eye_half on yz {
+    half = polygon([[arm, -1], [arm + 5 + play, -1], [arm + 5 + play, 1.7], [arm + 6.8 + play, 3.5], [arm + 6.8 + play, 5.5], [arm + 5 + play, 7.3], [arm + 5 + play, t + 1], [arm, t + 1]])
+  }
+  eye_bore = cut(eye_half, axis: y, at: arm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

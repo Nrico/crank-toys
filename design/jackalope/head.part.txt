@@ -1,0 +1,55 @@
+partdown 2
+part "Head" {
+  material "PLA"
+  color "#c79f74"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  param pivot_y: length = 11.5 "Neck pin, front to back"
+  param pivot_z: length = 208 "Neck pin height"
+  param pad: length = 204 "Where the rod pushes"
+
+  // Hare's head with ears and antlers. All of the back lies in one plane, for the bed.
+  hare = sculpt([
+    ball([0, 4, 212], d: [40, 46, 38]),
+    ball([0, -14, 207], d: [25, 20, 18]),
+    ball([6, -20, 205], d: [12, 10, 10], pair: true, blend: 2),
+    ball([0, -24.6, 209.5], d: [6.5, 4.5, 4.5], blend: 0.8),
+    slab(rect(5.4, 5.6, center: [0, 0], corner: 1), 2.4, on: xz, round: 0.8, at: [0, -22.8, 200.6], blend: 0.4),
+    raise(limb([[0, -25.4, 196], [0, -25.4, 203]], d: [[0.5, 5, 0.5]]), by: -0.6, blend: 0.4),
+    ball([12.6, -11, 216], d: [10.5, 10.5, 12], pair: true, blend: 0.6),
+    cut(ball([15.2, -16.2, 216.3], d: 5.2), blend: 0.3),
+    cut(ball([-15.2, -16.2, 216.3], d: 5.2), blend: 0.3),
+    limb([[7, -14.5, 224.5], [12, -11, 225], [17, -4, 220.5]], d: [2.6, 3.6, 2.2], pair: true, blend: 1.5),
+    group([
+      slab(spline([[7.5, 14], [6, 32], [0, 46], [-6, 32], [-7.5, 14], [-5, -4], [5, -4]]), 7, on: xz, round: 4),
+      cut(ball([0, -4.5, 19], d: [8.5, 5.5, 38]), blend: 1)
+    ], at: [9, 18, 222], turn: [0, 27 deg, 0], pair: true, blend: 3),
+    limb([[3.5, 19.9, 222], [5, 19.9, 234], [8.5, 19.9, 244], [7, 19.9, 256]], d: [7.5, 6.6, 6, 4.6], pair: true, blend: 1.5),
+    limb([[7.2, 19.9, 240], [13, 19.9, 247], [14.5, 19.9, 252]], d: [5.6, 5, 4.4], pair: true, blend: 1),
+    limb([[4.6, 19.9, 233], [1.9, 19.9, 241], [2.6, 19.9, 246]], d: [5, 4.2, 3.8], pair: true, blend: 1)
+  ], blend: 5, detail: 0.5)
+  // The back that lies on the print bed
+  sketch bed_plan on xz(-21.4) { all = rect(200, 300, center: [0, 200]) }
+  back = cut(bed_plan, depth: 40)
+
+  // Pocket for the neck and the rod
+  sketch pocket_side on yz {
+    around = circle(r: 6.3, center: [pivot_y, pivot_z])
+    below = polygon([[-9, 170], [-9, pad], [4.3, pad], [4.3, pivot_z], [pivot_y + 6.3, pivot_z], [pivot_y + 6.3, pivot_z - 2], [pivot_y + 18, 170]])
+    pocket = around + below
+  }
+  pocket = cut(pocket_side, depth: 11.2, from: -5.6)
+
+  // Pin through the cheeks, sunk below the fur
+  sketch pin_plan on yz { bore = circle(d: 5.3, center: [pivot_y, pivot_z]) }
+  pin_bore = cut(pin_plan)
+  sketch sink_plan on yz(35.5) { sink = circle(d: 10, center: [pivot_y, pivot_z]) }
+  sink_right = cut(sink_plan, depth: 20)
+  sketch sink_plan_left on yz(-15.5) { sink = circle(d: 10, center: [pivot_y, pivot_z]) }
+  sink_left = cut(sink_plan_left, depth: 20)
+
+  frame neck_pin = place(origin: [0, pivot_y, pivot_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin_seat = place(origin: [-15.5, pivot_y, pivot_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame push = place(origin: [0, 0, pad - 5.5], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, 21.4, 208], z: [0, 1, 0], x: [1, 0, 0])
+}

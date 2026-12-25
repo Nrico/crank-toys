@@ -1,0 +1,48 @@
+partdown 2
+assembly "Snowy owl automaton" {
+  use stand = part("frame.part")
+  use bar = part("shaft.part")
+  use flap_cams = part("flap_cam.part", copies: 2)
+  use crank = part("crank.part")
+  use knob = part("knob.part")
+  use cap = part("cap.part")
+  use flap_rods = part("flap_rod.part", copies: 2)
+  use perch = part("log.part")
+  use owl = part("owl.part")
+  use eyes = part("eyes.part")
+  use pupils = part("pupil.part", copies: 2)
+  use beak = part("beak.part")
+  use wing_right = part("wing.part")
+  use wing_left = part("wing.part", mirror: yz)
+  use tips_right = part("tips.part")
+  use tips_left = part("tips.part", mirror: yz)
+
+  frame floor = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint stand_place = fixed(floor, stand.world_place, same_way: true)
+  joint perch_seat = fixed(stand.world_place, perch.world_place, same_way: true)
+  joint owl_seat = fixed(stand.world_place, owl.world_place, same_way: true)
+  joint eyes_seat = fixed(owl.world_place, eyes.world_place, same_way: true)
+  joint beak_seat = fixed(owl.world_place, beak.world_place, same_way: true)
+  joint pupil_right = fixed(owl.pupil_right, pupils[0].seat, same_way: true)
+  joint pupil_left = fixed(owl.pupil_left, pupils[1].seat, same_way: true)
+
+  // The crank turns the shaft, and everything else follows it
+  joint turn = revolute(stand.shaft, bar.middle, same_way: true, at: 60 deg)
+  joint cam_right = fixed(bar.right_cam, flap_cams[0].seat, same_way: true)
+  joint cam_left = fixed(bar.left_cam, flap_cams[1].seat, same_way: true)
+  joint crank_seat = fixed(bar.right_end, crank.seat, same_way: true)
+  joint cap_seat = fixed(bar.left_end, cap.seat, same_way: true)
+  joint knob_spin = revolute(crank.eye_axis, knob.axis_in, same_way: true)
+
+  // The two rods flap the wings together, three times a turn
+  joint right_slide = prismatic(stand.rod_right, flap_rods[0].slide, same_way: true, free: true, limit: 17..27, at: 22)
+  close right_ride = rides(flap_rods[0].foot, flap_cams[0].rim, radius: 5.5)
+  joint right_flap = revolute(owl.wing_right, wing_right.axle_at, same_way: true, free: true, limit: -26..32 deg, at: 0 deg)
+  close right_push = pin_slot(wing_right.push, flap_rods[0].tip_right, same_way: true)
+  joint right_tips = fixed(wing_right.axle_at, tips_right.axle_at, same_way: true)
+  joint left_slide = prismatic(stand.rod_left, flap_rods[1].slide, same_way: true, free: true, limit: 17..27, at: 22)
+  close left_ride = rides(flap_rods[1].foot, flap_cams[1].rim, radius: 5.5)
+  joint left_flap = revolute(owl.wing_left, wing_left.axle_at, same_way: true, free: true, limit: -32..26 deg, at: 0 deg)
+  close left_push = pin_slot(wing_left.push, flap_rods[1].tip_left, same_way: true)
+  joint left_tips = fixed(wing_left.axle_at, tips_left.axle_at, same_way: true)
+}

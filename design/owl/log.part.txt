@@ -1,0 +1,54 @@
+partdown 2
+part "Log" {
+  material "PLA"
+  color "#7a5334"
+  made by print(walls: 3, infill: 12)
+  or made by print(process: "SLS"), material "PA12"
+  // Log that lies across the box, short enough to clear the crank
+  sketch round_side on yz(-31) { outline = polygon([[-12, 150], [-15.5, 154], [-17.5, 160], [-17, 167], [-14, 172.5], [-8, 176], [36, 176], [42, 172], [44.5, 166], [44.5, 160], [43, 154], [40, 150]], corner: 4) }
+  log = extrude(round_side, 62)
+  shape = sculpt([
+    // Stub of a branch
+    limb([[-15, -10, 158], [-17.5, -18, 164], [-19, -23, 170]], d: [12, 9.5, 8.5], blend: 2.5),
+    cut(slab(circle(d: 30), 12, on: xy, at: [-20.5, -27.5, 178], turn: [35 deg, 0, 0]), blend: 0.3),
+    // Grooves in the bark
+    raise(group([
+      limb([[-34, -17, 156], [-12, -17, 154.6], [10, -17, 156.4], [34, -17, 155]], d: [[1.6, 4, 1.6]]),
+      limb([[-34, -18, 161.5], [-24, -18, 160.8]], d: [[1.6, 4, 1.6]]),
+      limb([[-8, -18, 160.4], [8, -18, 161.6], [34, -18, 160]], d: [[1.6, 4, 1.6]]),
+      limb([[-6, -17, 166], [12, -17, 165], [22, -17, 166.4], [34, -17, 165.4]], d: [[1.6, 4, 1.6]]),
+      limb([[-34, -17, 167], [-26, -17, 166]], d: [[1.6, 4, 1.6]]),
+      limb([[-34, -14, 171.5], [-8, -14, 170.4], [14, -14, 171.4], [34, -14, 170.2]], d: [[1.6, 4, 1.6]]),
+      limb([[-34, 44, 156], [0, 44, 157], [34, 44, 155.6]], d: [[1.6, 4, 1.6]]),
+      limb([[-34, 45, 162], [0, 45, 163], [34, 45, 161.6]], d: [[1.6, 4, 1.6]]),
+      limb([[-34, 43, 169], [0, 43, 168], [34, 43, 169.4]], d: [[1.6, 4, 1.6]])
+    ], on_surface: 0), by: -0.9, blend: 0.7),
+    // Rings on the sawn ends
+    raise(group([
+      limb([[31, 13.5, 154.5], [31, 32, 157], [31, 38.5, 163], [31, 32, 169], [31, 13.5, 171.5], [31, -5, 169], [31, -11.5, 163], [31, -5, 157], [31, 13.5, 154.5]], d: [[4, 1.4, 1.4]]),
+      limb([[31, 13.5, 158.5], [31, 23, 160], [31, 27.5, 163], [31, 23, 166], [31, 13.5, 167.5], [31, 4, 166], [31, -0.5, 163], [31, 4, 160], [31, 13.5, 158.5]], d: [[4, 1.4, 1.4]])
+    ], pair: true), by: -0.8, blend: 0.6)
+  ], blend: 1, detail: 0.6)
+  // Block that lines the owl up
+  sketch block_plan on xy(175) { block = rect(20, 13, center: [0, 18], corner: 1) }
+  block = extrude(block_plan, 6.5)
+  sketch rod_plan on xy(260) {
+    ways = repeat(rect(7.2, 12.2), at: [[-15.5, 0], [15.5, 0]])
+    hook_way = rect(8.4, 10.8, center: [6, 35.3])
+    hook_ways = hook_way + mirror(hook_way, across: y)
+  }
+  rod_ways = cut(rod_plan)
+  // Room for the rounded roots of the hooks
+  sketch root_plan on xy(151.6) {
+    root = rect(11, 13.4, center: [6.4, 35])
+    roots = root + mirror(root, across: y)
+  }
+  root_ways = cut(root_plan, depth: 8)
+  sketch rail_plan on xy(157.6) {
+    rail = rect(3.5, 32.6, center: [16.5, 24])
+    rails = rail + mirror(rail, across: y)
+  }
+  rail_ways = cut(rail_plan, depth: 8)
+  frame world_place = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 150], z: [0, 0, -1], x: [1, 0, 0])
+}

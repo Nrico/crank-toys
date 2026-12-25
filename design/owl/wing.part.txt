@@ -1,0 +1,68 @@
+partdown 2
+part "Wing" {
+  material "PLA"
+  color "#f4f3ee"
+  made by print(walls: 4, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  param grip: length = 5.5 in 5.3..5.8 "Snap opening"
+  // A feather that leans over the next one, pointing A degrees from straight up
+  let vane = formula(l, w, is: polygon([[-w * 0.3, 0], [w * 0.3, 0], [w / 2, l * 0.45], [w * 0.45, l * 0.8], [w * 0.2, l * 0.97], [-w * 0.2, l * 0.97], [-w * 0.45, l * 0.8], [-w / 2, l * 0.45]], corner: 2))
+  let feather = formula(x, y, z, a, l, w, is: group([slab(vane(l, w), 2.4, on: xz, round: 0.8, turn: [0, 0, 6 deg]), limb([[0, -1.1, 1], [0, -1.1, l * 0.9]], d: [1.4, 0.8], blend: 0.4)], at: [x, y, z], turn: [0, a * 1 deg, 0], blend: 0.15))
+  wing = sculpt([
+    feather(46, 0, 12, 62, 57, 14),
+    feather(47, 0, 10, 75, 59, 14),
+    feather(47, 0, 7, 88, 59, 14),
+    feather(46, 0, 5, 101, 55, 14),
+    feather(45, 0, 3, 114, 47, 13.5),
+    feather(42, 0, 2, 127, 39, 13),
+    feather(38, 0, 1, 139, 32, 12),
+    feather(34, 0, 1, 149, 25, 11),
+    feather(29, 0, 1, 157, 17, 10),
+    feather(47, -1.5, 14, 66, 30, 11),
+    feather(48, -1.5, 12, 82, 32, 11),
+    feather(47, -1.5, 9, 98, 31, 11),
+    feather(45, -1.5, 7, 113, 28, 11),
+    feather(41, -1.5, 5, 128, 23, 10),
+    feather(36, -1.5, 5, 142, 18, 9.5),
+    feather(48, -2.8, 15, 74, 15, 9.5),
+    feather(47, -2.8, 13, 95, 15, 9.5),
+    feather(43, -2.8, 11, 115, 15, 9.5),
+    feather(37, -2.8, 9, 133, 12, 9),
+    // Leading edge from the shoulder to the wrist
+    limb([[18, -1.2, 4], [32, -1.2, 9], [46, -1.4, 14], [57, -0.8, 17]], d: [[10, 6, 9], [9.5, 6, 9], [10, 6.4, 9], [4, 4, 4]], blend: 1)
+  ], blend: 0.15, detail: 0.45)
+  sketch back_plan on xz(-1.2) { all = rect(400, 400) }
+  back = cut(back_plan, depth: 60)
+  // Jaws on the axle, and the lever that the rod lifts
+  sketch plate_plan on xz(-1.2) { plate = polygon([[-3.4, -4.6], [-2.2, -5.8], [14, -5.8], [32, 2], [46, 7], [45, 16], [30, 12], [14, 8.4], [6, 5.8], [-2.2, 5.8], [-3.4, 4.6]], corner: 0.6) }
+  plate = extrude(plate_plan, 5.4)
+  sketch jaw_plan on xz(4.4) {
+    seat = circle(d: 6.4)
+    way_in = polygon([[0, -grip / 2], [-2.2, -grip / 2], [-6, -4.2], [-6, 4.2], [-2.2, grip / 2], [0, grip / 2]])
+    slit = slot(from: [0, 0], to: [11, 0], width: 1.5)
+  }
+  jaw = cut(jaw_plan, depth: 8.8)
+  // Holes for the pegs of the dark feathers
+  sketch peg_plan on xz(2.6) { pegs = repeat(circle(d: 6.3), at: [[20, 4], [40, 10.5]]) }
+  peg_holes = cut(peg_plan, depth: 6)
+  // Windows that show the dark feathers behind as bars
+  sketch bar_plan on xz(20) {
+    bar_0 = polygon([[76.6, 32.55], [80.15, 25.88], [81.27, 25.79], [81.83, 26.77], [78.28, 33.45], [77.16, 33.53]])
+    bar_1 = polygon([[85.66, 37.37], [89.21, 30.69], [90.33, 30.61], [90.89, 31.59], [87.34, 38.26], [86.22, 38.35]])
+    bar_2 = polygon([[82.72, 23.48], [84.67, 16.18], [85.75, 15.85], [86.51, 16.67], [84.55, 23.98], [83.48, 24.31]])
+    bar_3 = polygon([[92.98, 26.23], [94.93, 18.93], [96.0, 18.6], [96.77, 19.42], [94.81, 26.72], [93.74, 27.06]])
+    bar_4 = polygon([[84.83, 12.1], [85.1, 4.55], [86.07, 3.98], [87.0, 4.61], [86.73, 12.17], [85.76, 12.74]])
+    bar_5 = polygon([[95.45, 12.47], [95.71, 4.92], [96.68, 4.35], [97.61, 4.99], [97.35, 12.54], [96.38, 13.11]])
+    bar_6 = polygon([[81.42, 1.97], [79.98, -5.46], [80.8, -6.23], [81.84, -5.82], [83.29, 1.6], [82.47, 2.37]])
+    bar_7 = polygon([[91.14, 0.08], [89.7, -7.34], [90.52, -8.11], [91.56, -7.71], [93.0, -0.29], [92.19, 0.48]])
+    bar_8 = polygon([[73.95, -5.9], [70.99, -12.56], [71.61, -13.49], [72.72, -13.33], [75.69, -6.67], [75.06, -5.74]])
+    bar_9 = polygon([[81.68, -9.34], [78.72, -16.0], [79.34, -16.94], [80.45, -16.77], [83.42, -10.11], [82.79, -9.18]])
+    bar_10 = polygon([[63.91, -10.12], [59.69, -15.72], [60.08, -16.77], [61.2, -16.87], [65.43, -11.26], [65.03, -10.21]])
+    bar_11 = polygon([[69.52, -14.34], [65.29, -19.95], [65.69, -21.0], [66.81, -21.09], [71.03, -15.48], [70.64, -14.43]])
+    bar_12 = polygon([[56.62, -15.48], [51.73, -19.73], [51.9, -20.84], [52.97, -21.16], [57.86, -16.91], [57.69, -15.8]])
+  }
+  bars = cut(bar_plan, depth: 40)
+  frame axle_at = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame push = place(origin: [9, 0, -8.8], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 1.2, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

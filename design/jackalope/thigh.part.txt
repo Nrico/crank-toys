@@ -1,0 +1,35 @@
+partdown 2
+part "Thigh" {
+  material "PLA"
+  color "#c79f74"
+  made by print(walls: 4, infill: 30, in_place: true, piece: "leg")
+  or made by print(process: "SLS"), material "PA12"
+  param t: length = 12 "Thickness"
+  param play: length = 0.5 in 0.4..0.6 "Knee gap"
+  param catch: length = 1.5 in 1.2..1.8 "Snap hook"
+
+  // Knee ring, thigh, and the tongue that plugs into the body. The knee is at the origin.
+  sketch side_view on xy {
+    ring = circle(r: 9)
+    leg = polygon([[-8.4, 3], [-3, 11], [5, 16.5], [13, 18.2], [36, 18.2], [36, 6.3], [11, 6.3], [7.5, 5], [6, 0]], corner: [0, 6, 6, 0, 0, 1, 1, 1, 0])
+    outline = ring + leg
+  }
+  thigh = extrude(side_view, t)
+  soft = chamfer(edges(thigh.start + thigh.end, thigh.sides), 0.8)
+  // Springy arm along the top of the tongue
+  sketch arm_plan on xy { hook = polygon([[29.9, 18], [31.4, 18.2 + catch], [32.4, 18.2 + catch], [36, 17.4], [36, 16], [29.9, 16]]) }
+  hook = extrude(arm_plan, t)
+  sketch slit_plan on xy { slit = slot(from: [12, 14.7], to: [40, 14.7], width: 1.9) }
+  slit = cut(slit_plan)
+  // why: the leg leaves the ring through this gap; what remains still wraps past half way
+  sketch gap_plan on xy { gap = polygon([[0, 0], [9.4, -10.4], [9.4, -16], [-16, -16], [-16, -2.3]]) }
+  gap = cut(gap_plan)
+  // Double-cone bore that traps the shin, printed in place
+  sketch bore_half on xz {
+    half = polygon([[0, -1], [4.6 + play, -1], [4.6 + play, 2.9], [6.2 + play, 4.5], [6.2 + play, t - 4.5], [4.6 + play, t - 2.9], [4.6 + play, t + 1], [0, t + 1]])
+  }
+  bore = cut(bore_half, axis: y)
+  frame knee = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame plug = place(origin: [23.5, 3, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(thigh.bottom, at: [0, 0])
+}

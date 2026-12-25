@@ -1,0 +1,70 @@
+partdown 2
+part "Owl" {
+  material "PLA"
+  color "#f4f3ee"
+  made by print(walls: 3, infill: 12)
+  or made by print(process: "SLS"), material "PA12"
+  param wing_z: length = 216 "Wing axle height"
+  param axle: length = 6 in 5.8..6.2 "Wing axles"
+  // Plump snowy owl sitting in the snow
+  owl = sculpt([
+    slab(rect(72, 78, center: [0, 10.5], corner: 24), 7, on: xy, round: 2.5, at: [0, 0, 178.5]),
+    group([ball([24, -12, 181], d: [20, 22, 6]), ball([26, 32, 181], d: [18, 26, 6])], pair: true, blend: 3),
+    group([
+      ball([0, 14, 205], d: [66, 66, 86]),
+      ball([0, 1, 203], d: [53, 46, 66]),
+      limb([[0, 40, 203], [0, 47, 191], [0, 50, 180]], d: [[36, 14, 18], [30, 9, 14], [24, 5, 8]]),
+      ball([0, 5, 250], d: [58, 54, 52]),
+      ball([10.5, -13, 251], d: [28, 14, 33], pair: true)
+    ], blend: 6),
+    // Feathered feet
+    group([
+      ball([0, 3, 184], d: [15, 17, 13]),
+      limb([[0, 0, 183], [0, -5, 182.6], [0, -8.5, 180.6]], d: [7, 6, 4]),
+      limb([[2, 0, 183], [5, -4, 182.4], [6.6, -7, 180.6]], d: [6, 5.4, 3.6]),
+      limb([[-2, 0, 183], [-5, -4, 182.4], [-6.6, -7, 180.6]], d: [6, 5.4, 3.6])
+    ], at: [13, -19, 0], pair: true, blend: 1.4),
+    // Face disk: a fine line round it, and feathers that fan out from the eyes
+    raise(limb([[0, -14, 262], [6, -14, 266.5], [14, -14, 266.5], [21.5, -14, 260], [22.5, -14, 250], [18, -14, 241], [10, -14, 236.8], [0, -14, 236.5]], d: [[1.3, 34, 1.3]], pair: true), by: -0.9, blend: 0.9),
+    raise(group([limb([[9.4, 0, 0], [12.4, 0, 0]], d: [[0.8, 0.8, 40]], spin: 20)], at: [11.2, -14, 253], turn: [90 deg, 0, 0], pair: true), by: -0.55, blend: 0.6),
+    // Flecks on the breast and the back
+    raise(limb([[-2.6, 0, 1.3], [0, 0, 0], [2.6, 0, 1.3]], d: [[1, 30, 1]], at: [[-14.4, -17, 194.9], [-4.8, -17, 194.6], [4.8, -17, 195.4], [14.4, -17, 194.9], [-19.2, -17, 203.5], [-9.6, -17, 203.2], [0.0, -17, 202.8], [9.6, -17, 202.4], [19.2, -17, 204.3], [-14.4, -17, 210.9], [-4.8, -17, 210.6], [4.8, -17, 211.4], [14.4, -17, 210.9], [-19.2, -17, 219.5], [-9.6, -17, 219.2], [0.0, -17, 218.8], [9.6, -17, 218.4], [19.2, -17, 220.3], [-11.4, -17, 226.6], [-3.8, -17, 226.5], [3.8, -17, 227.3], [11.4, -17, 226.6]]), by: -0.75, blend: 0.7),
+    raise(limb([[-2.6, 0, 1.3], [0, 0, 0], [2.6, 0, 1.3]], d: [[1, 30, 1]], at: [[-14.4, 45, 194.9], [-4.8, 45, 194.6], [4.8, 45, 195.4], [14.4, 45, 194.9], [-19.2, 45, 203.5], [-9.6, 45, 203.2], [0.0, 45, 202.8], [9.6, 45, 202.4], [19.2, 45, 204.3], [-14.4, 45, 210.9], [-4.8, 45, 210.6], [4.8, 45, 211.4], [14.4, 45, 210.9], [-19.2, 45, 219.5], [-9.6, 45, 219.2], [0.0, 45, 218.8], [9.6, 45, 218.4], [19.2, 45, 220.3], [-11.4, 45, 226.6], [-3.8, 45, 226.5], [3.8, 45, 227.3], [11.4, 45, 226.6]]), by: -0.75, blend: 0.7)
+  ], blend: 2, detail: 0.6)
+  sketch floor_plan on xy(176) { all = rect(300, 300) }
+  floor = cut(floor_plan, depth: 40)
+  sketch block_plan on xy(182.3) { block = rect(20.5, 13.5, center: [0, 18]) }
+  block_way = cut(block_plan, depth: 20)
+  // Shafts for the two rods
+  sketch rod_plan on xy(214.5) { ways = repeat(rect(6.8, 11.8), at: [[-15.5, 0], [15.5, 0]]) }
+  rod_ways = cut(rod_plan, depth: 60)
+  // Pockets that the frame's hooks click into
+  sketch hook_plan on xz(-29.9) {
+    room = polygon([[1.8, 170], [10.2, 170], [10.2, 193.2], [12.7, 195.4], [12.7, 200.2], [1.8, 200.2]])
+    rooms = room + mirror(room, across: y)
+  }
+  hook_ways = cut(hook_plan, depth: 10.8)
+  // Slot that both wings swing in, with an axle for each
+  frame wing_right = place(origin: [6.5, 0, wing_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame wing_left = place(origin: [-6.5, 0, wing_z], z: [0, -1, 0], x: [-1, 0, 0])
+  sketch cleft_plan on xz(4.6) {
+    way =  polygon([[-1.5, 224.6], [8.7, 225], [14.5, 231.6], [26.5, 243], [39.5, 254], [66.5, 276], [66.5, 182.5], [27.5, 182.5], [25.5, 196], [18.5, 202], [6.5, 208.4], [-1.5, 208.4]])
+    ways = way + mirror(way, across: y)
+  }
+  cleft = cut(cleft_plan, depth: 9.2)
+  sketch axle_plan on xz(7) { axles = repeat(circle(d: axle), at: [[-6.5, wing_z], [6.5, wing_z]]) }
+  axles = extrude(axle_plan, 14, down: true)
+  // Pocket for the eyes, and the holes that hold them
+  sketch eye_plan on xz(46.4) { room = repeat(circle(d: 16.5), at: [[-11.2, 253], [11.2, 253]]) + rect(12, 9.4, center: [0, 252]) }
+  eye_room = cut(eye_plan, depth: 30)
+  sketch hole_plan on xz(16.5) { holes = repeat(circle(d: 5.3), at: [[-11.2, 253], [11.2, 253]]) + rect(6.4, 6, center: [0, 252]) }
+  holes = cut(hole_plan, depth: 15)
+  sketch beak_plan on xz(40) { room = rect(6.8, 11, center: [0, 252.3]) }
+  beak_room = cut(beak_plan, depth: 21.4)
+  sketch slope_plan on yz(6.6) { slope = polygon([[-16.4, 256.4], [-30, 270], [-30, 256.4]]) }
+  sloped_roof = cut(slope_plan, depth: 13.2)
+  frame world_place = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pupil_right = place(origin: [11.2, -22.9, 253], z: [0, 1, 0], x: [1, 0, 0])
+  frame pupil_left = place(origin: [-11.2, -22.9, 253], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 176], z: [0, 0, -1], x: [1, 0, 0])
+}

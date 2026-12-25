@@ -1,0 +1,38 @@
+partdown 2
+part "Shaft bar" {
+  material "PLA"
+  color "#4a5668"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  param size: length = 8 "Bar width"
+  param reach: length = 41.6 "Middle to tip"
+  param catch: length = 0.9 in 0.6..1.2 "Snap hook"
+
+  // Square bar with one wide corner, so the cams only go on one way
+  sketch section on xy {
+    let_square = turn(polygon([[4, 1.6], [1.6, 4], [-3.2, 4], [-4, 3.2], [-4, -3.2], [-3.2, -4], [3.2, -4], [4, -3.2]]), 45 deg)
+  }
+  bar = extrude(section, 2 * reach, from: -reach)
+  frame flat = place(origin: [0, 0, 0], z: [0.70710678, -0.70710678, 0], x: [0, 0, 1])
+
+  // Hooks at both ends, seen from the flat side
+  sketch hook_plan on flat {
+    hook = polygon([[38.2, 3.5], [38.2, 4], [39.4, 4 + catch], [39.8, 4 + catch], [reach, 3.6], [reach, 3.0], [38.2, 3]])
+    pair = hook + mirror(hook, across: x)
+    all = pair + mirror(pair, across: y)
+  }
+  // why: narrower than the bar, so they pass the keyed corner of the cap and crank
+  hooks = extrude(hook_plan, 3, both: true)
+  sketch slit_plan on flat {
+    slit = slot(from: [22.4, 0], to: [47.4, 0], width: 2.4)
+    slits = slit + mirror(slit, across: y)
+  }
+  slits = cut(slit_plan)
+
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame right_cam = place(origin: [0, 0, 0.2], z: [0, 0, 1], x: [1, 0, 0])
+  frame left_cam = place(origin: [0, 0, -0.2], z: [0, 0, -1], x: [-1, 0, 0])
+  frame right_end = place(origin: [0, 0, 33], z: [0, 0, 1], x: [1, 0, 0])
+  frame left_end = place(origin: [0, 0, -33], z: [0, 0, -1], x: [-1, 0, 0])
+  frame print_bed = place(origin: [-2.82842712, 2.82842712, 0], z: [-0.70710678, 0.70710678, 0], x: [0, 0, 1])
+}

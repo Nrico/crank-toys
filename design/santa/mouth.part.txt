@@ -1,0 +1,25 @@
+partdown 2
+part "Mouth" {
+  material "PLA"
+  color "#8e1f2b"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param catch: length = 0.5 in 0.3..0.6 "Snap hook"
+  // Dark red mouth that pins the beard to the head
+  sketch plan on xz(16.6) {
+    smile = path([-8.1, 227.4], arc([8.1, 227.4], through: [0, 218.3]))
+    teeth = rect(9.2, 2.4, center: [0, 227.2])
+    mouth = round(smile, 0.8) - teeth
+  }
+  plate = extrude(plan, 3)
+  sketch tongue_plan on plate.front { line = stroke([-4.6, 222.4], arc([4.6, 222.4], through: [0, 224.2]), width: 0.8) }
+  tongue = cut(tongue_plan, depth: 0.6)
+  // Two springy prongs
+  sketch prong_side on xy(222.8) {
+    prong = polygon([[2.6, -17], [4.5, -17], [4.5, -5], [4.5 + catch, -4.4], [4.5 + catch, -3.8], [4, -1.8], [2.6, -1.8]])
+    prongs = prong + mirror(prong, across: y)
+  }
+  prongs = extrude(prong_side, 3.1)
+  frame head_place = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.front, at: [0, 222])
+}

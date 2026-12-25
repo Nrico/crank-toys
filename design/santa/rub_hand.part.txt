@@ -1,0 +1,22 @@
+partdown 2
+part "Belly glove" {
+  material "PLA"
+  color "#f4f1ea"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // Fur cuff and glove
+  glove = sculpt([
+    ball([0, 0, 3.6], d: [18, 17, 9.5]),
+    limb([[0, 0, 7], [0, -2.5, 13.5], [0, -7, 19.5]], d: [[13, 9, 10], [15.5, 9, 12], [13, 8, 9]]),
+    limb([[5, -1, 9], [9.5, -3, 13], [11, -5, 16.5]], d: [6, 5.4, 4.6], blend: 1.5),
+    raise(limb([[-2.2, 0, 17], [-2.2, -6, 24]], d: [[0.7, 8, 8]]), by: -0.5, blend: 0.5),
+    raise(limb([[2.2, 0, 17], [2.2, -6, 24]], d: [[0.7, 8, 8]]), by: -0.5, blend: 0.5)
+  ], blend: 2.5, detail: 0.4)
+  sketch floor_plan on xy(0.1) { all = rect(100, 100) }
+  floor = cut(floor_plan, depth: 20)
+  // Socket that presses onto the sleeve's split peg
+  sketch socket_plan on xy(0.1) { way = rect(5.6, 5.6) }
+  socket = cut(socket_plan, from: -7.3, depth: 7.3)
+  frame cuff = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0.1], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,41 @@
+partdown 2
+assembly "Hand-crank jackalope" {
+  use stand = part("frame.part")
+  use bar = part("shaft.part")
+  use kick_cams = part("leg_cam.part", copies: 2)
+  use nod_cam = part("head_cam.part")
+  use crank = part("crank.part")
+  use knob = part("knob.part")
+  use cap = part("cap.part")
+  use body = part("body.part")
+  use legs = assembly("leg.asm", copies: 2)
+  use rod = part("rod.part")
+  use head = part("head.part")
+  use pin = part("pin.part")
+
+  frame floor = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint stand_place = fixed(floor, stand.world_place, same_way: true)
+  joint body_seat = fixed(stand.world_place, body.world_place, same_way: true)
+
+  // The crank turns the shaft, and everything else follows it
+  joint turn = revolute(stand.shaft, bar.middle, same_way: true, at: 60 deg)
+  joint cam_right = fixed(bar.right_cam, kick_cams[0].seat, same_way: true)
+  joint cam_left = fixed(bar.left_cam, kick_cams[1].seat, same_way: true)
+  joint cam_middle = fixed(bar.middle, nod_cam.middle, same_way: true)
+  joint crank_seat = fixed(bar.right_end, crank.seat, same_way: true)
+  joint cap_seat = fixed(bar.left_end, cap.seat, same_way: true)
+  joint knob_spin = revolute(crank.eye_axis, knob.axis_in, same_way: true)
+
+  // Legs click into the body and rest on their cams
+  joint leg_right = fixed(body.leg_right, legs[0].thigh.plug, same_way: true)
+  joint leg_left = fixed(body.leg_left, legs[1].thigh.plug, same_way: true)
+  close ride_right = rides(legs[0].shin.ride_at, kick_cams[0].rim, radius: 5)
+  close ride_left = rides(legs[1].shin.ride_at, kick_cams[1].rim, radius: 5)
+
+  // The rod rests on the nod cam and lifts the chin
+  joint rod_slide = prismatic(stand.rod, rod.slide, same_way: true, free: true, limit: 18..26, at: 22)
+  close rod_ride = rides(rod.foot, nod_cam.rim, radius: 5.5)
+  joint nod = revolute(body.neck_pin, head.neck_pin, same_way: true, free: true, limit: -14..14 deg, at: 0 deg)
+  close chin = pin_slot(head.push, rod.tip, same_way: true)
+  joint pin_seat = fixed(head.pin_seat, pin.seat, same_way: true)
+}

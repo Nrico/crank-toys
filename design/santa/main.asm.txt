@@ -1,0 +1,74 @@
+partdown 2
+assembly "Laughing Santa" {
+  use stand = part("frame.part")
+  use bar = part("shaft.part")
+  use laugh_cam = part("laugh_cam.part")
+  use wave_cam = part("wave_cam.part")
+  use rub_cam = part("rub_cam.part")
+  use crank = part("crank.part")
+  use knob = part("knob.part")
+  use cap = part("cap.part")
+  use head_rod = part("head_rod.part")
+  use arm_rods = part("arm_rod.part", copies: 2)
+  use boots = part("boots.part")
+  use hem = part("hem.part")
+  use body = part("body.part")
+  use belt = part("belt.part")
+  use buckle = part("buckle.part")
+  use wave_arm = part("wave_arm.part")
+  use wave_hand = part("wave_hand.part")
+  use rub_arm = part("rub_arm.part")
+  use rub_hand = part("rub_hand.part")
+  use head = part("head.part")
+  use pin = part("pin.part")
+  use beard = part("beard.part")
+  use mouth = part("mouth.part")
+  use brim = part("brim.part")
+  use hat = part("hat.part")
+  use pom = part("pom.part")
+
+  frame floor = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint stand_place = fixed(floor, stand.world_place, same_way: true)
+  joint boots_seat = fixed(stand.world_place, boots.world_place, same_way: true)
+  joint hem_seat = fixed(stand.world_place, hem.world_place, same_way: true)
+  joint body_seat = fixed(stand.world_place, body.world_place, same_way: true)
+  joint belt_seat = fixed(body.world_place, belt.world_place, same_way: true)
+  joint buckle_seat = fixed(body.world_place, buckle.world_place, same_way: true)
+
+  // The crank turns the shaft, and everything else follows it
+  joint turn = revolute(stand.shaft, bar.middle, same_way: true, at: 40 deg)
+  joint cam_middle = fixed(bar.middle, laugh_cam.middle, same_way: true)
+  joint cam_right = fixed(bar.right_cam, wave_cam.seat, same_way: true)
+  joint cam_left = fixed(bar.left_cam, rub_cam.seat, same_way: true)
+  joint crank_seat = fixed(bar.right_end, crank.seat, same_way: true)
+  joint cap_seat = fixed(bar.left_end, cap.seat, same_way: true)
+  joint knob_spin = revolute(crank.eye_axis, knob.axis_in, same_way: true)
+
+  // The middle rod rides the three bumps and tips the head back: Ho, Ho, Ho
+  joint laugh_slide = prismatic(stand.rod_mid, head_rod.slide, same_way: true, free: true, limit: 18..26, at: 22)
+  close laugh_ride = rides(head_rod.foot, laugh_cam.rim, radius: 5.5)
+  joint laugh = revolute(body.neck_pin, head.neck_pin, same_way: true, free: true, limit: -14..14 deg, at: 0 deg)
+  close chin = pin_slot(head.push, head_rod.tip, same_way: true)
+  joint pin_seat = fixed(head.pin_seat, pin.seat, same_way: true)
+
+  // The right rod waves the arm
+  joint wave_slide = prismatic(stand.rod_right, arm_rods[0].slide, same_way: true, free: true, limit: 17..27, at: 22)
+  close wave_ride = rides(arm_rods[0].foot, wave_cam.rim, radius: 5.5)
+  joint wave = revolute(body.wave_axle, wave_arm.axle_at, same_way: true, free: true, limit: -22..22 deg, at: 0 deg)
+  close wave_lift = pin_slot(wave_arm.push, arm_rods[0].tip, same_way: true)
+  joint wave_wrist = fixed(wave_arm.wrist, wave_hand.cuff, same_way: true)
+
+  // The left rod rubs the belly
+  joint rub_slide = prismatic(stand.rod_left, arm_rods[1].slide, same_way: true, free: true, limit: 17..27, at: 22)
+  close rub_ride = rides(arm_rods[1].foot, rub_cam.rim, radius: 5.5)
+  joint rub = revolute(body.rub_axle, rub_arm.axle_at, same_way: true, free: true, limit: -22..22 deg, at: 0 deg)
+  close rub_lift = pin_slot(rub_arm.push, arm_rods[1].tip, same_way: true)
+  joint rub_wrist = fixed(rub_arm.wrist, rub_hand.cuff, same_way: true)
+
+  // Everything on the head laughs with it
+  joint beard_seat = fixed(head.head_place, beard.head_place, same_way: true)
+  joint mouth_seat = fixed(head.head_place, mouth.head_place, same_way: true)
+  joint brim_seat = fixed(head.head_place, brim.head_place, same_way: true)
+  joint hat_seat = fixed(head.head_place, hat.head_place, same_way: true)
+  joint pom_seat = fixed(hat.tip, pom.seat, same_way: true)
+}

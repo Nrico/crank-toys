@@ -1,0 +1,34 @@
+partdown 2
+part "Beard" {
+  material "PLA"
+  color "#f4f1ea"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  // Curly beard with a moustache over a wide open mouth
+  beard = sculpt([
+    ball([0, -14, 221.5], d: [42, 24, 23]),
+    ball([0, -17, 217], d: [28, 20, 14]),
+    limb([[15.5, -13, 229], [19.5, -11, 233]], d: [[8, 8, 10], [5, 5, 8]], pair: true, blend: 3),
+    group([
+      limb([[17, -24, 224], [14, -28, 217], [8, -28, 213]], d: [1.6, 2, 1]),
+      limb([[12, -28, 219], [9, -30, 215], [3, -30, 212]], d: [1.6, 2, 1]),
+      limb([[21, -18, 224], [18, -22, 217.5], [13, -23, 213.5]], d: [1.6, 2, 1])
+    ], on_surface: 0, pair: true, blend: 1),
+    limb([[1.6, -25, 230.4], [8, -26, 229.6], [14, -23.4, 228], [17.6, -19, 228.2]], d: [6.5, 7.5, 6, 2.4], pair: true, blend: 0.8),
+    // Clear of the cheeks above the flat front
+    cut(group([ball([0, 0, 237], d: [44.4, 43.4, 43.4]), ball([10.5, -14.5, 235.5], d: [13.8, 12.8, 11.8], pair: true, blend: 2), ball([0, -22, 236], d: [10.8, 9.8, 9.8], blend: 1), keep(slab(rect(90, 90), 40, on: xy, round: 0.2, at: [0, 0, 250.7]))], blend: 2), blend: 0.2)
+  ], blend: 4, detail: 0.45)
+  sketch back_plan on xz(13.2) { all = rect(200, 200, center: [0, 220]) }
+  back = cut(back_plan, depth: 40)
+  // The open mouth, with a row of teeth left standing at the top
+  sketch mouth_plan on xz(60) {
+    smile = path([-8.4, 227.6], arc([8.4, 227.6], through: [0, 218]))
+    teeth = rect(8.6, 2.2, center: [0, 227.4])
+    mouth = round(smile, 0.8) - teeth
+  }
+  mouth = cut(mouth_plan, depth: 43.4)
+  sketch prong_plan on xz(60) { way = rect(9.4, 3.7, center: [0, 224.35]) }
+  prong_way = cut(prong_plan)
+  frame head_place = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -13.2, 220], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 2
+part "Belt" {
+  material "PLA"
+  color "#2b2b2e"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param t: length = 2.4 in 2..3 "Thickness"
+  param gap: angle = 110 in 90..130 "Opening at the back"
+  // Springy ring that snaps round the waist from the front
+  sketch plan on xy(167.3) {
+    ring = circle(r: 37.2 + t, center: [0, 2]) - circle(r: 37.2, center: [0, 2])
+    away = polygon([[0, 2], [80 * sin(gap / 2), 2 + 80 * cos(gap / 2)], [0, 160], [-80 * sin(gap / 2), 2 + 80 * cos(gap / 2)]])
+    band = ring - away
+  }
+  band = extrude(plan, 9.4)
+  sketch peg_plan on xz(60) { way = rect(5.9, 5.9, center: [0, 171.8]) }
+  peg_way = cut(peg_plan, depth: 50)
+  frame world_place = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 167.3], z: [0, 0, -1], x: [1, 0, 0])
+}

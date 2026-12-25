@@ -1,0 +1,77 @@
+partdown 2
+part "Body" {
+  material "PLA"
+  color "#7d8896"
+  made by print(walls: 3, infill: 15, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+  param pivot_y: length = 10 "Neck hinge, front to back"
+  param pivot_z: length = 214 "Neck hinge height"
+  param wing_z: length = 207.5 "Wing axle height"
+  param axle: length = 6 in 5.8..6.2 "Wing axles"
+  // Eagle in front, horse behind
+  beast = sculpt([
+    ball([0, 10, 213], d: [58, 71, 70]),
+    ball([0, 41, 203], d: [45, 46, 44]),
+    // Front legs with talons
+    limb([[20, -3, 196], [21.5, -11, 183], [21, -15, 169], [21, -15, 160]], d: [[20, 22, 24], [14, 15, 17], [7.5, 8, 9], [7.5, 8, 8]], pair: true, blend: 5),
+    group([
+      limb([[0, 0, 165], [0, -5, 158.5], [0, -9.5, 156.2]], d: [6.5, 5.6, 2.8]),
+      limb([[0, 0, 165], [4, -3.5, 158.5], [6.4, -7, 156.2]], d: [6.5, 5.2, 2.6]),
+      limb([[0, 0, 165], [-4, -3.5, 158.5], [-6.4, -7, 156.2]], d: [6.5, 5.2, 2.6]),
+      limb([[0, 0, 165], [0, 3.5, 158.5], [0, 6, 156.2]], d: [6.5, 4.8, 2.4])
+    ], at: [21, -15, 0], pair: true, blend: 1),
+    // Hind legs with hooves
+    limb([[14, 43, 202], [17, 49, 187], [16.8, 57, 175], [16.5, 54, 164], [16.5, 53, 159]], d: [[20, 32, 32], [14, 20, 18], [8.5, 10, 11], [7.5, 8, 9], [9, 10, 8]], pair: true, blend: 5),
+    limb([[16.5, 52.6, 160], [16.5, 51.6, 155]], d: [[10, 11, 6], [13, 15.5, 6]], pair: true, blend: 0.6),
+    // Tail
+    limb([[0, 60, 209], [0, 69, 203], [0, 75, 190], [0, 73, 174]], d: [[11, 11, 11], [13, 12, 14], [15, 12, 16], [4, 4, 6]], blend: 4),
+    raise(group([
+      limb([[0, 80, 206], [0, 83, 190], [0, 78, 176]], d: [[0.8, 12, 4]]),
+      limb([[4, 76, 204], [5.4, 81, 190], [2, 77, 174]], d: [[0.8, 12, 4]], pair: true),
+      limb([[9, 74, 204], [9, 75, 190], [4, 74, 174]], d: [[5, 0.8, 4]], pair: true)
+    ]), by: -0.8, blend: 1)
+  ], blend: 7, detail: 0.7)
+  sketch top_plan on xy(pivot_z) { all = rect(300, 300) }
+  flat_top = cut(top_plan, from: -60, depth: 60)
+  sketch floor_plan on xy(155.2) { all = rect(300, 300) }
+  soles = cut(floor_plan, depth: 40)
+  // Belly that sits on the hill
+  sketch belly_plan on xy(184) { room = rect(64, 50, center: [0, 17.6]) }
+  belly = cut(belly_plan, depth: 60)
+  sketch block_plan on xy(189.5) { block = rect(20.5, 14.5, center: [0, 18]) }
+  block_way = cut(block_plan, depth: 20)
+
+  // Shafts for the three rods, and ways for the frame's hooks
+  sketch rod_plan on xy(260) {
+    ways = repeat(rect(6.8, 11.8), at: [[-22, 0], [0, 0], [22, 0]])
+    hook_way = rect(8.4, 10.8, center: [6, 35.3])
+    hook_ways = hook_way + mirror(hook_way, across: y)
+  }
+  rod_ways = cut(rod_plan)
+  // Slot that the neck's blade swings in, and the cradle for its axle
+  sketch neck_plan on yz(-6.2) { room = rect(27, 30, center: [pivot_y - 5.5, pivot_z + 4]) }
+  neck_way = cut(neck_plan, from: -12.4, depth: 12.4)
+  // Pocket in the chest for the neck's tongue
+  sketch pocket_plan on yz(-7.4) { pocket = polygon([[-10.78, 189.67], [-12.14, 190.90], [-13.43, 192.20], [-14.64, 193.58], [-15.76, 195.02], [-16.81, 196.53], [-17.77, 198.09], [-18.63, 199.71], [-19.40, 201.37], [-20.08, 203.07], [-20.65, 204.81], [-21.13, 206.58], [-21.50, 208.37], [-21.77, 210.19], [-21.94, 212.01], [-22.00, 213.84], [-21.96, 215.67], [-14.07, 215.26], [-14.10, 213.88], [-14.05, 212.50], [-13.93, 211.13], [-13.72, 209.76], [-13.44, 208.41], [-13.09, 207.08], [-12.65, 205.77], [-12.14, 204.49], [-11.56, 203.23], [-10.91, 202.02], [-10.19, 200.84], [-9.40, 199.71], [-8.55, 198.62], [-7.64, 197.58], [-6.67, 196.60], [-5.65, 195.67]]) }
+  tongue_way = cut(pocket_plan, from: -14.8, depth: 14.8)
+  sketch blade_plan on yz(-6.2) { room = polygon([[-7.09, 196.30], [-8.01, 197.24], [-8.88, 198.23], [-9.69, 199.26], [-10.45, 200.33], [-11.16, 201.45], [-11.80, 202.59], [-12.37, 203.77], [-12.89, 204.98], [-13.34, 206.22], [-13.72, 207.48], [-14.03, 208.75], [-14.28, 210.05], [-14.46, 211.35], [-14.56, 212.66], [-14.60, 213.97], [-14.57, 215.29], [-5.98, 214.84], [-6.00, 213.98], [-5.98, 213.13], [-5.91, 212.28], [-5.79, 211.43], [-5.63, 210.59], [-5.43, 209.76], [-5.18, 208.94], [-4.89, 208.14], [-4.55, 207.35], [-4.18, 206.58], [-3.76, 205.83], [-3.30, 205.11], [-2.81, 204.41], [-2.28, 203.74], [-1.71, 203.10], [-1.11, 202.49]]) }
+  blade_way = cut(blade_plan, from: -12.4, depth: 12.4)
+  sketch cradle_plan on yz(-15) { round = circle(d: 7.5, center: [pivot_y, pivot_z]) }
+  cradle = cut(cradle_plan, from: -30, depth: 30)
+
+  frame wing_right = place(origin: [14.05347, -4.22524, wing_z], z: [0.46947156, -0.88294759, 0], x: [0.88294759, 0.46947156, 0])
+  frame wing_left = place(origin: [-14.05347, -4.22524, wing_z], z: [-0.46947156, -0.88294759, 0], x: [-0.88294759, 0.46947156, 0])
+  // Cleft where the right wing swings on its axle
+  sketch cleft_right_plan on wing_right { way = polygon([[-6.6, 40], [-6.6, -6.6], [-1, -7.6], [20, -14.8], [60, -14.8], [60, 40]]) }
+  cleft_right = cut(cleft_right_plan, from: -4.6, depth: 9.2)
+  sketch axle_right_plan on wing_right { axle_rod = circle(d: axle) }
+  axle_right = extrude(axle_right_plan, 14, from: -7)
+  // Cleft where the left wing swings on its axle
+  sketch cleft_left_plan on wing_left { way = polygon([[-6.6, 40], [-6.6, -6.6], [-1, -7.6], [20, -14.8], [60, -14.8], [60, 40]]) }
+  cleft_left = cut(cleft_left_plan, from: -4.6, depth: 9.2)
+  sketch axle_left_plan on wing_left { axle_rod = circle(d: axle) }
+  axle_left = extrude(axle_left_plan, 14, from: -7)
+  frame world_place = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame neck_hinge = place(origin: [0, pivot_y, pivot_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, 0, pivot_z], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 2
+part "Neck pin" {
+  material "PLA"
+  color "#c79f74"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param d: length = 5 in 4.8..5.2 "Diameter"
+  param grip: length = 31.4 "Head to hook"
+  sketch half on xz {
+    half = polygon([[0, -2.4], [3.6, -2.4], [4.4, -1.6], [4.4, 0], [d / 2, 0], [d / 2, grip], [d / 2 + 0.7, grip + 0.9], [d / 2 + 0.7, grip + 1.3], [1.7, grip + 3.4], [0, grip + 3.4]])
+  }
+  pin = revolve(half, axis: y)
+  sketch slit_plan on xz { slit = slot(from: [0, grip - 14], to: [0, grip + 6], width: 1.7) }
+  slit = cut(slit_plan)
+  // Flat side for the bed
+  sketch flat_plan on xz(-2.1) { all = rect(20, 80, center: [0, 14]) }
+  flat = cut(flat_plan, depth: 10)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 2.1, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

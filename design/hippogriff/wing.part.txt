@@ -1,0 +1,57 @@
+partdown 2
+part "Wing" {
+  material "PLA"
+  color "#4f5a69"
+  made by print(walls: 4, infill: 20, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+  param grip: length = 5.5 in 5.3..5.8 "Snap opening"
+  // A feather that leans over the next one, pointing A degrees from straight up
+  let vane = formula(l, w, is: polygon([[-w * 0.3, 0], [w * 0.3, 0], [w / 2, l * 0.45], [w * 0.42, l * 0.8], [0, l], [-w * 0.42, l * 0.8], [-w / 2, l * 0.45]], corner: 1.5))
+  let feather = formula(x, y, z, a, l, w, is: group([slab(vane(l, w), 2.4, on: xz, round: 0.8, turn: [0, 0, 7 deg]), limb([[0, -1.1, 1], [0, -1.1, l * 0.9]], d: [1.5, 0.8], blend: 0.4)], at: [x, y, z], turn: [0, a * 1 deg, 0], blend: 0.15))
+  wing = sculpt([
+    feather(50, 2.7, 33, 60, 60, 11),
+    feather(51, 2.7, 31, 73, 64, 11),
+    feather(51, 2.7, 29, 86, 64, 11),
+    feather(50, 2.7, 27, 99, 60, 11),
+    feather(48, 2.7, 25, 112, 55, 11),
+    feather(45, 2.7, 23, 124, 50, 11),
+    feather(41, 2.7, 21, 136, 45, 11),
+    feather(37, 2.7, 18, 146, 41, 11),
+    feather(32, 2.7, 15, 153, 36, 10.5),
+    feather(28, 2.7, 12, 158, 30, 10),
+    feather(48, 0.9, 34, 64, 33, 9.5),
+    feather(49, 0.9, 32, 79, 34, 9.5),
+    feather(48, 0.9, 30, 94, 33, 9.5),
+    feather(46, 0.9, 28, 108, 31, 9.5),
+    feather(42, 0.9, 25, 122, 28, 9.5),
+    feather(37, 0.9, 22, 135, 25, 9.5),
+    feather(31, 0.9, 18, 147, 22, 9.5),
+    feather(26, 0.9, 14, 155, 18, 9.5),
+    feather(46, -0.7, 35, 72, 17, 8.5),
+    feather(46, -0.7, 33, 92, 17, 8.5),
+    feather(42, -0.7, 31, 112, 16, 8.5),
+    feather(36, -0.7, 27, 130, 15, 8.5),
+    feather(29, -0.7, 22, 143, 14, 8.5),
+    feather(22, -0.7, 16, 152, 12, 8.5),
+    // Leading edge from the shoulder to the wrist
+    limb([[17, 0.6, 9], [32, -0.2, 24], [47, 0, 34.5], [57, 1, 37]], d: [[12, 10, 12], [10, 9.5, 10], [10, 9, 10], [4, 5, 4]], blend: 1)
+  ], blend: 0.15, detail: 0.45)
+  sketch back_plan on xz(-4.2) { all = rect(400, 400) }
+  back = cut(back_plan, depth: 60)
+  // Jaws on the axle, and the lever that the rod lifts
+  sketch plate_plan on xz(-4.2) {
+    plate = polygon([[-3.4, -4.6], [-2.2, -5.8], [14, -5.8], [27, 9], [25, 20], [14, 12], [6, 5.8], [-2.2, 5.8], [-3.4, 4.6]], corner: 0.6)
+  }
+  plate = extrude(plate_plan, 8.4)
+  // Snaps over the axle, with a slit so the two jaws can bend
+  sketch jaw_plan on xz(4.4) {
+    seat = circle(d: 6.4)
+    way_in = polygon([[0, -grip / 2], [-2.2, -grip / 2], [-6, -4.2], [-6, 4.2], [-2.2, grip / 2], [0, grip / 2]])
+    slit = slot(from: [0, 0], to: [11, 0], width: 1.5)
+  }
+  jaw = cut(jaw_plan, depth: 8.8)
+  // Lines between the feathers on the back
+  frame axle_at = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame push = place(origin: [9, 0, -8.8], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 4.2, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

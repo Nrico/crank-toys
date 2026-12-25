@@ -1,0 +1,35 @@
+partdown 2
+part "Shin and foot" {
+  material "PLA"
+  color "#c79f74"
+  made by print(walls: 4, infill: 30, in_place: true, piece: "leg")
+  or made by print(process: "SLS"), material "PA12"
+  param t: length = 12 "Thickness"
+  param bump: length = 5 "Radius of the cam bump"
+
+  // Calf, cam bump at the back, long hare's foot in front
+  sketch side_view on xy {
+    neck = slot(from: [0, 0], to: [0, -16], width: 6)
+    calf = slot(from: [-2.5, -18], to: [-1.5, -44], width: 13, end_width: 9)
+    ride = circle(r: bump, center: [5.5, -20])
+    back = polygon([[0, -15], [6, -15.1], [9.5, -23], [2, -32], [-3, -30]])
+    foot = slot(from: [-1.5, -45.5], to: [-27, -44], width: 11, end_width: 14)
+    outline = round(calf + ride + back + foot, 1.5)
+    all = outline + neck
+  }
+  shin = extrude(side_view, t)
+  sketch toe_plan on xy {
+    toe_a = slot(from: [-36, -41.5], to: [-28.5, -42.5], width: 1.4)
+    toe_b = slot(from: [-36, -46], to: [-28.5, -45.5], width: 1.4)
+  }
+  toes = cut(toe_plan)
+  soft_low = chamfer(edges(shin.start, shin.sides, near: [-14, -51.6, 0]), 0.8)
+  soft_high = chamfer(edges(shin.end, shin.sides, near: [-14, -51.6, 12]), 0.8)
+  // Double cone that turns inside the thigh's ring
+  sketch hub_half on xz {
+    half = polygon([[0, 0], [4.6, 0], [4.6, 2.9], [6.2, 4.5], [6.2, t - 4.5], [4.6, t - 2.9], [4.6, t], [0, t]])
+  }
+  hub = revolve(hub_half, axis: y)
+  frame knee = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ride_at = place(origin: [5.5, -20, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
